@@ -462,19 +462,24 @@ fn main() {
     // for Fira Code first — otherwise the cell size is measured (and glyphs are
     // cached) using the browser's fallback monospace font.
     wasm_bindgen_futures::spawn_local(async {
-        load_font().await;
+        load_fonts().await;
         start().expect("failed to start terminal");
     });
 }
 
-async fn load_font() {
+async fn load_fonts() {
+    use web_sys::js_sys::{Array, Promise};
+
     let Some(document) = web_sys::window().and_then(|w| w.document()) else {
         return;
     };
-    let promise = document
-        .fonts()
-        .load(&format!("{}px \"{FONT_FAMILY}\"", font_size()));
-    let _ = wasm_bindgen_futures::JsFuture::from(promise).await;
+    // The atlas caches each character separately. If bold arrives after the
+    // first frame, a single heading can mix fallback and Fira Code glyphs.
+    // Start both requests together and allow either weight to fail offline.
+    let fonts = document.fonts();
+    let face = format!("{}px \"{FONT_FAMILY}\"", font_size());
+    let loads = Array::of2(&fonts.load(&face), &fonts.load(&format!("bold {face}")));
+    let _ = wasm_bindgen_futures::JsFuture::from(Promise::all_settled(&loads)).await;
 }
 
 /// Terminal font size: smaller on phones so a useful number of columns fit
