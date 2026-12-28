@@ -10,4 +10,4 @@ homepage: "www.jscarrott.com"
 github: jscarrott
 linkedin: "John Scarrott"
 # Two-to-three-line profile at the top of the PDF CV.
-cv_summary: "Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I lead architecture across on-train software and cloud services. I led the migration from Python to Rust for an intrusion detection agent now deployed on more than 1,000 trains."
+cv_summary: "Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I guide architectural decisions across on-train software and cloud services. My work focuses on high-performance networking, fault isolation and modernising live systems."

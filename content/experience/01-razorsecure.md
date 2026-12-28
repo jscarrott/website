@@ -6,20 +6,20 @@ date: December 2019 – Present
 emoji: "🚀"
 accent: yellow
 ---
-- **Platform architecture and leadership** I lead the technical roadmap for a small engineering team at RazorSecure. My remit spans the on-train detection agent, backend services and web application. Recent design decisions include how to distribute configuration changes and deploy updates on networks isolated from the internet.
-- **Incremental migration from Python to Rust** I led the rewrite of our intrusion detection agent, replacing one component per sprint while keeping the rest of the system operational. The Rust agent now runs on more than 1,000 trains.
-- **Fault-tolerant agent architecture** A failed monitor can interrupt detection across a train. I designed a supervised Tokio runtime that restarts individual monitors while the others continue processing traffic. We also replaced dependencies on C libraries with native Rust implementations.
-- **High-performance packet inspection** My zero-copy Rust library sustained more than one million packets per second with sub-microsecond latency using eBPF and XDP. I also developed an L2–L7 firewall for an embedded railway security gateway.
-- **Cloud and on-site deployment** Consolidating around 18 services into a single Helm chart gave us a common deployment process for Azure and customer-managed Kubernetes clusters, including air-gapped installations. I also moved continuous integration to GitHub Actions and automated releases.
-- **Database performance** Large alert batches were exhausting memory. I led the PostgreSQL changes that eliminated these failures, using functional indexes, partition pruning and bulk inserts.
+- **Platform architecture and leadership** I own the technical roadmap for the on-train detection agent and coordinate architectural decisions across embedded software, backend services and the web application. That includes planning how to deliver updates to trains on isolated networks.
+- **Incremental migration from Python to Rust** I led the migration of our intrusion detection agent from Python to Rust. We replaced components in stages so the agent could stay in service throughout the transition.
+- **Fault-tolerant agent architecture** I designed the agent so that a failed monitor can restart independently while the others continue inspecting traffic.
+- **High-performance packet inspection** I designed and built packet inspection software in Rust for railway equipment with limited processing power and memory. I also developed a firewall for an embedded rail security gateway.
+- **Cloud and on-site deployment** I brought our services into a common release process for cloud, on-site and air-gapped installations. Automating releases gave the team a consistent way to deploy the platform across those environments.
+- **Database performance** I led changes to how we store and process alerts. Improving indexing and batch processing allowed large jobs to complete without running out of memory.
 - **Railway simulation and automated testing** To test the agent under realistic operating conditions, I built tools that generate network traffic and GPS readings along real rail routes. Our continuous integration tests exercise the messaging path through a live MQTT broker.
 - **Requirements traceability and test evidence** I built the Rust and React platform that RazorSecure uses for all manual testing. Teams can trace requirements to versioned test plans, capture evidence, sign off results and generate PDF reports.
 
 ## CV
-- **Technical leadership** Own the roadmap for a small engineering team across the on-train agent, backend services and web application. Designed configuration distribution and offline updates for isolated rail networks.
-- **Rust migration** Led the incremental rewrite of the intrusion detection agent from Python to Rust. Replaced one component per sprint while keeping the system operational. The Rust agent now runs on more than 1,000 trains.
-- **Fault isolation** Designed a supervised Tokio runtime that restarts failed monitors independently so other monitors continue processing traffic.
-- **Packet inspection** Built a zero-copy Rust library that sustained over one million packets per second with sub-microsecond latency using eBPF and XDP. Developed an L2–L7 firewall for an embedded rail gateway.
-- **Release engineering** Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions.
-- **Database performance** Eliminated memory failures in PostgreSQL batch jobs through functional indexes, partition pruning and bulk inserts.
+- **Technical leadership** Own the technical roadmap for the on-train detection agent. Coordinate architecture across embedded software, backend services and the web application, including support for offline updates.
+- **Rust migration** Led the incremental migration of a production railway intrusion detection agent from Python to Rust, keeping the system operational throughout the transition.
+- **Fault isolation** Designed a recovery mechanism that restarts failed monitors independently so the rest of the agent continues processing traffic.
+- **Packet inspection** Designed and built high-performance packet inspection software in Rust for resource-constrained railway equipment. Developed a firewall for an embedded rail security gateway.
+- **Release engineering** Standardised deployment across cloud, on-site and air-gapped environments. Automated the release process for distributed services.
+- **Database performance** Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing.
 - **Test infrastructure** Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated integration tests using MQTT.

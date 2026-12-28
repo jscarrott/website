@@ -81,24 +81,24 @@
 #v(4pt)
 
 #section("Profile")
-#"Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I lead architecture across on-train software and cloud services. I led the migration from Python to Rust for an intrusion detection agent now deployed on more than 1,000 trains."
+#"Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I guide architectural decisions across on-train software and cloud services. My work focuses on high-performance networking, fault isolation and modernising live systems."
 
 #section("Experience")
 #entry("Senior Rust Software Engineer & Platform Lead", "RazorSecure", "Remote", "December 2019 – Present", list(
-  item("Technical leadership", "Own the roadmap for a small engineering team across the on-train agent, backend services and web application. Designed configuration distribution and offline updates for isolated rail networks."),
-  item("Rust migration", "Led the incremental rewrite of the intrusion detection agent from Python to Rust. Replaced one component per sprint while keeping the system operational. The Rust agent now runs on more than 1,000 trains."),
-  item("Fault isolation", "Designed a supervised Tokio runtime that restarts failed monitors independently so other monitors continue processing traffic."),
-  item("Packet inspection", "Built a zero-copy Rust library that sustained over one million packets per second with sub-microsecond latency using eBPF and XDP. Developed an L2–L7 firewall for an embedded rail gateway."),
-  item("Release engineering", "Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions."),
-  item("Database performance", "Eliminated memory failures in PostgreSQL batch jobs through functional indexes, partition pruning and bulk inserts."),
+  item("Technical leadership", "Own the technical roadmap for the on-train detection agent. Coordinate architecture across embedded software, backend services and the web application, including support for offline updates."),
+  item("Rust migration", "Led the incremental migration of a production railway intrusion detection agent from Python to Rust, keeping the system operational throughout the transition."),
+  item("Fault isolation", "Designed a recovery mechanism that restarts failed monitors independently so the rest of the agent continues processing traffic."),
+  item("Packet inspection", "Designed and built high-performance packet inspection software in Rust for resource-constrained railway equipment. Developed a firewall for an embedded rail security gateway."),
+  item("Release engineering", "Standardised deployment across cloud, on-site and air-gapped environments. Automated the release process for distributed services."),
+  item("Database performance", "Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing."),
   item("Test infrastructure", "Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated integration tests using MQTT."),
 ))
 
 #entry("Software Engineer", "Helitune/Beran Instruments", "Torrington, North Devon", "June 2015 – December 2019", list(
   item("", "Developed portable and permanently installed helicopter rotor tracking and balancing systems to DO-178 Levels C and D."),
   item("", "Introduced Rust for embedded signal processing and logging on a condition monitoring system for NASA Ames Research Center."),
-  item("", "Designed a modular C++ signal processing platform shared across products. Built automated test software that saved hundreds of hours and caught faults before release."),
-  item("", "Maintained C# and WPF applications exceeding 100,000 lines. Led the migration from TFS to Git, trained engineers and introduced code review and TeamCity CI."),
+  item("", "Designed a modular C++ signal processing platform shared across products. Developed automated verification tools that reduced manual testing and caught faults before release."),
+  item("", "Maintained large C# and WPF applications. Led the migration from TFS to Git, trained engineers and introduced code review and TeamCity CI."),
 ))
 
 #pagebreak()
