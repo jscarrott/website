@@ -5,6 +5,11 @@ on:
     branches: ["master"]
   workflow_dispatch:
 
+# Queue the whole workflow so an older build cannot publish after a newer one.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
 env:
   CARGO_TERM_COLOR: always
 
@@ -77,7 +82,7 @@ jobs:
     # Deploy to the github-pages environment
     environment:
       name: github-pages
-      url: jscarrott.com
+      url: https://jscarrott.com
 
     # Specify runner + deployment step
     runs-on: ubuntu-latest

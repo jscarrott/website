@@ -41,7 +41,8 @@ const ROOT_ID: &str = "terminal-root";
 
 // Nord palette ----------------------------------------------------------------
 const NORD0: Color = Color::Rgb(46, 52, 64); // polar night (background)
-const NORD3: Color = Color::Rgb(76, 86, 106); // polar night (muted hints)
+const NORD3: Color = Color::Rgb(76, 86, 106);
+const SECONDARY: Color = Color::Rgb(163, 179, 200); // hints and dates
 const NORD4: Color = Color::Rgb(216, 222, 233); // snow storm (dim)
 const NORD6: Color = Color::Rgb(236, 239, 244); // snow storm (body text)
 const FROST: Color = Color::Rgb(136, 192, 208); // Nord8 (headings)
@@ -281,6 +282,9 @@ impl App {
     }
 
     fn open_demo(&mut self) {
+        if self.screen == Screen::Welcome {
+            self.goto_section(Screen::Projects);
+        }
         let demo =
             section_entries(self.screen).and_then(|e| e.iter().position(|e| e.demo == "sail"));
         if let Some(i) = demo {
@@ -494,7 +498,7 @@ fn start() -> io::Result<()> {
             .enable_hyperlinks(),
     );
     match webgl {
-        Ok(backend) => run(Terminal::new(WideGlyphFix::new(backend))?),
+        Ok(backend) => run(Terminal::new(WideGlyphFix::new(backend))?, false),
         Err(e) => {
             web_sys::console::warn_1(&format!("WebGL2 unavailable ({e}); using canvas").into());
             // Ratzilla mounts the canvas before requesting a WebGL2 context.
@@ -504,7 +508,7 @@ fn start() -> io::Result<()> {
             }
             let backend =
                 CanvasBackend::new_with_options(CanvasBackendOptions::new().grid_id(ROOT_ID))?;
-            run(Terminal::new(WideGlyphFix::new(backend))?)
+            run(Terminal::new(WideGlyphFix::new(backend))?, true)
         }
     }
 }
@@ -859,7 +863,7 @@ impl Clock {
     }
 }
 
-fn run<B>(mut terminal: Terminal<B>) -> io::Result<()>
+fn run<B>(mut terminal: Terminal<B>, canvas_2d: bool) -> io::Result<()>
 where
     B: Backend + WebEventHandler + 'static,
 {
@@ -918,7 +922,11 @@ where
                 return;
             }
             match key_event.code {
-                KeyCode::Char('d') if app.screen == Screen::Projects => app.open_demo(),
+                KeyCode::Char('d' | 'D')
+                    if matches!(app.screen, Screen::Welcome | Screen::Projects) =>
+                {
+                    app.open_demo()
+                }
                 KeyCode::Char('q') => app.go_home(),
                 KeyCode::Esc | KeyCode::Backspace | KeyCode::Left | KeyCode::Char('h') => {
                     app.back()
@@ -1028,9 +1036,33 @@ where
         let mut toys = toys.borrow_mut();
         // With reduced motion requested, the sea and the toys hold still (the
         // sailboat demo still sails: it's something the visitor chose to open).
-        toys.step(dt, !clock.reduced_motion);
+        let app = app.borrow();
+        if !clock.reduced_motion || app.screen != Screen::Welcome {
+            toys.step(dt, !clock.reduced_motion);
+        }
         let sea_t = if clock.reduced_motion { 0.0 } else { t };
-        ui(f, &app.borrow(), &regions, &scroll_max, &mut toys, sea_t);
+        ui(f, &app, &regions, &scroll_max, &mut toys, sea_t);
+        // Canvas 2D paints one cell at a time, clipping double-width icons.
+        // Keep the existing layout and hit regions, including the spacer cell.
+        if canvas_2d {
+            for cell in &mut f.buffer_mut().content {
+                let icon = match cell.symbol() {
+                    "📧" => "@",
+                    "🌐" => "~",
+                    "💼" => ">",
+                    "📱" => "#",
+                    "📍" => "+",
+                    "⛵" => "▲",
+                    "🏠" | "🏭" => "H",
+                    "🚀" | "🚁" | "🚆" => ">",
+                    "🎓" | "📖" => "=",
+                    "🔌" | "⚡" => "~",
+                    "💻" | "⚙️" | "🔧" => "*",
+                    _ => continue,
+                };
+                cell.set_symbol(icon);
+            }
+        }
     });
 
     Ok(())
@@ -1141,7 +1173,7 @@ fn ui(
         return;
     }
     match app.screen {
-        Screen::Welcome => render_welcome(f, app, regions),
+        Screen::Welcome => render_welcome(f, app, regions, toys),
         Screen::About => render_about(f, app, regions, scroll_max, toys),
         Screen::Skills => render_skills(f, app, regions, scroll_max, toys),
         _ => match app.level {
@@ -1209,12 +1241,16 @@ fn section_toy(app: &App) -> Option<(toys::Toy, &'static str)> {
 /// make it clickable.
 fn toy_panel(f: &mut Frame<'_>, area: Rect, app: &App, regions: &Regions, toys: &mut toys::Toys) {
     panel(f, area);
-    if app.screen == Screen::Projects {
+    if matches!(app.screen, Screen::Projects | Screen::Welcome) {
         sail::render(
             f,
             area,
             &toys.sail,
-            " ⛵ Live nav · click or press D to take the helm ",
+            if area.width >= 52 {
+                " ⛵ Sailboat · click or press D to take the helm "
+            } else {
+                " Sailboat · tap or press D "
+            },
             true,
         );
         regions.borrow_mut().push((area, ClickAction::OpenDemo));
@@ -1321,7 +1357,7 @@ fn footer(
     if area.height > 1 && hint.width() <= usize::from(area.width) {
         f.render_widget(
             Paragraph::new(hint)
-                .style(Style::default().fg(NORD3))
+                .style(Style::default().fg(SECONDARY))
                 .alignment(Alignment::Center),
             Rect::new(area.x, area.y + 1, area.width, 1),
         );
@@ -1337,7 +1373,7 @@ fn link(url: String) -> Span<'static> {
     )
 }
 
-fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions) {
+fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys::Toys) {
     let area = f.area();
 
     // Contact details sit on two lines, or stack one per line on phones.
@@ -1390,6 +1426,7 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions) {
         ])
         .split(area);
 
+    panel(f, main_layout[0]);
     f.render_widget(
         header_text.centered(),
         main_layout[0].inner(Margin {
@@ -1417,15 +1454,23 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions) {
         .title(" Navigation ")
         .title_style(Style::default().fg(TEAL).add_modifier(Modifier::BOLD));
 
-    // Just tall enough for the items; the sea fills the space below.
-    let menu_area = main_layout[1].inner(Margin {
-        horizontal: 4,
+    let body = main_layout[1].inner(Margin {
+        horizontal: 2,
         vertical: 1,
     });
-    let menu_area = Rect {
-        height: menu_area.height.min(screens.len() as u16 + 2),
-        ..menu_area
-    };
+    let width = body.width.min(76);
+    let menu_area = Rect::new(
+        body.x + (body.width - width) / 2,
+        body.y,
+        width,
+        body.height.min(screens.len() as u16 + 2),
+    );
+    let top = menu_area.bottom() + 1;
+    let height = body.bottom().saturating_sub(top).min(18);
+    if width >= 30 && height >= 8 {
+        let chart = Rect::new(menu_area.x, top, width, height);
+        toy_panel(f, chart, app, regions, toys);
+    }
 
     let inner = menu_block.inner(menu_area);
     panel(f, menu_area);
@@ -1524,7 +1569,7 @@ fn render_list(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys:
             ]);
             // Drop the date rather than cut it off when the toy panel leaves
             // the list narrow; it's shown again on the entry's own screen.
-            let date = Span::styled(format!("   {}", e.date), Style::default().fg(NORD3));
+            let date = Span::styled(format!("   {}", e.date), Style::default().fg(SECONDARY));
             if line.width() + date.width() <= row_width {
                 line.push_span(date);
             }
@@ -1536,7 +1581,11 @@ fn render_list(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys:
     let (block, _) = list_block(
         regions,
         list_area,
-        "Select a role",
+        match app.screen {
+            Screen::Projects => "Select a project",
+            Screen::Education => "Select a course",
+            _ => "Select a role",
+        },
         entries.len(),
         ClickAction::OpenEntry,
     );
@@ -1863,4 +1912,33 @@ fn render_skills(
         &NAV_BUTTONS,
         regions,
     );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ratzilla::ratatui::backend::TestBackend;
+
+    #[test]
+    fn welcome_chart_fits_available_space_and_opens_the_sailboat() {
+        for (width, height, show_chart) in [(118, 40, true), (46, 44, true), (46, 24, false)] {
+            let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
+            let mut app = App::new();
+            let regions = Regions::default();
+            let mut toys = toys::Toys::new();
+            terminal
+                .draw(|f| render_welcome(f, &app, &regions, &mut toys))
+                .unwrap();
+            let regions = regions.borrow();
+            let chart = regions.iter().find(|(_, a)| matches!(a, ClickAction::OpenDemo));
+            assert_eq!(chart.is_some(), show_chart);
+            if let Some((rect, action)) = chart {
+                assert!(rect.bottom() <= height - 3);
+                assert!(rect.width <= 76);
+                app.activate(*action);
+                assert!(app.helm && app.has_demo());
+                assert!(app.route().ends_with("/helm"));
+            }
+        }
+    }
 }
