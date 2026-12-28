@@ -1,3 +1,5 @@
+I build software from microcontrollers to cloud platforms, with a focus on performance, reliability and safety-critical systems.
+
 I'm a software engineer and platform lead at RazorSecure, where we build intrusion
 detection for the rail industry — on-train agents reporting back to a wayside and
 cloud platform. I set the technical direction across our platforms, led the

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>John Scarrott — Platform Lead · Rust &amp; Systems Engineer</title>
-  <meta name="description" content="John Scarrott — Platform Lead · Rust &amp; Systems Engineer. Interactive terminal CV with a plain-text view." />
+  <title>John Scarrott — Platform Lead · Rust &amp; Embedded Systems Engineer</title>
+  <meta name="description" content="John Scarrott — Platform Lead · Rust &amp; Embedded Systems Engineer. Interactive terminal CV with a plain-text view." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/fira_code.min.css" />
   <style>
 :root {
@@ -82,7 +82,7 @@ dl.skills dd { margin: 0; }
   <main id="cv">
       <header class="cv-header">
         <h1>John <span class="accent">Scarrott</span></h1>
-        <p class="tagline">Platform Lead · Rust &amp; Systems Engineer</p>
+        <p class="tagline">Platform Lead · Rust &amp; Embedded Systems Engineer</p>
         <p class="contact">
           <a href="mailto:john@scarrotts.uk">john@scarrotts.uk</a>
           <span>+44 7733 298950</span>
@@ -94,6 +94,7 @@ dl.skills dd { margin: 0; }
       </header>
       <section id="about">
         <h2>About</h2>
+        <p>I build software from microcontrollers to cloud platforms, with a focus on performance, reliability and safety-critical systems.</p>
         <p>I'm a software engineer and platform lead at RazorSecure, where we build intrusion detection for the rail industry — on-train agents reporting back to a wayside and cloud platform. I set the technical direction across our platforms, led the migration of our on-train detection agent from Python to Rust, and build the internal tooling our engineers and testers rely on day to day.</p>
         <p>I've been building software professionally for over a decade. I started out in safety-critical embedded systems — helicopter health monitoring written to DO-178 — before moving into high-performance networking, security and cloud-native infrastructure. These days I work mostly in Rust and Python, and I'm at my best on low-level, performance-sensitive problems and the tooling and systems around them.</p>
         <p>What I tend to focus on:</p>
@@ -117,7 +118,7 @@ dl.skills dd { margin: 0; }
             <li><strong>High-performance detection core:</strong> Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway.</li>
             <li><strong>Cloud portability, on-prem and release engineering:</strong> Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux).</li>
             <li><strong>Data-store performance and observability:</strong> Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing.</li>
-            <li><strong>Test-evidence platform:</strong> Designed and built, from scratch, the platform the company now uses for all of its manual test execution and evidence capture: a Rust (Loco) API and React/TypeScript app with a versioned test library, immutable test-plan snapshots, requirements traceability, role-based sign-off with SSO, an MCP server for AI agents and PDF test reports.</li>
+            <li><strong>Test-evidence platform:</strong> Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record.</li>
             <li><strong>Engineering and test tooling:</strong> Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI.</li>
           </ul>
         </article>
@@ -170,9 +171,17 @@ dl.skills dd { margin: 0; }
           <h3>⛵ Author<span class="org"> — STDA Sailboat Simulator</span></h3>
           <p class="meta">2023 – Present · GitHub</p>
           <ul>
-            <li>Building a physics-based simulator to design, develop and test an autonomous sailboat before deploying to real hardware.</li>
-            <li>Ported the 6-degree-of-freedom (6-DOF) dynamics core to Rust from a published autonomous-sailing model (Sailing Team Darmstadt, IRSC 2018), and extended it with route-following, real nautical-chart navigation and a speed-polar calibration instrument.</li>
-            <li>Rust and Python, working toward calibrating the model against real-world data for a hardware retrofit and autonomous-control trials.</li>
+            <li>Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data.</li>
+            <li>Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32).</li>
+            <li>Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands.</li>
+          </ul>
+        </article>
+        <article class="entry" id="projects/website">
+          <h3>💻 Author<span class="org"> — Interactive Terminal Portfolio</span></h3>
+          <p class="meta">2026 · GitHub</p>
+          <ul>
+            <li>Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo.</li>
+            <li>Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst.</li>
           </ul>
         </article>
         <article class="entry" id="projects/homebox-addon">
@@ -181,7 +190,21 @@ dl.skills dd { margin: 0; }
           <ul>
             <li>Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor.</li>
             <li>My most-starred public project, used by the wider Home Assistant community.</li>
-            <li>Maintained add-on repository with a containerised build and release flow.</li>
+            <li>Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements.</li>
+          </ul>
+        </article>
+        <article class="entry" id="projects/hyperlocal">
+          <h3>📍 Author<span class="org"> — Hyperlocal</span></h3>
+          <p class="meta">2026 · GitHub</p>
+          <ul>
+            <li>Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group.</li>
+          </ul>
+        </article>
+        <article class="entry" id="projects/nrf52-hal">
+          <h3>🔧 Contributor<span class="org"> — Rust nRF52 HAL</span></h3>
+          <p class="meta">2018 – Present · GitHub</p>
+          <ul>
+            <li>Contributed to the Rust hardware abstraction layer for Nordic microcontrollers and brought up Rust on the nRF52840.</li>
           </ul>
         </article>
         <article class="entry" id="projects/mdbook-combiner">
@@ -197,15 +220,6 @@ dl.skills dd { margin: 0; }
           <ul>
             <li>CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system.</li>
             <li>Manages Lua plugins by reading and modifying the jjui config file; installable via cargo.</li>
-            <li>Reflects deep day-to-day use of Jujutsu and the Rust terminal-UI ecosystem.</li>
-          </ul>
-        </article>
-        <article class="entry" id="projects/nrf52-hal">
-          <h3>🔧 Contributor<span class="org"> — Rust nRF52 HAL</span></h3>
-          <p class="meta">2018 – Present · GitHub</p>
-          <ul>
-            <li>Experienced developing at the cutting edge, implementing Rust only hardware abstraction on a micro-controller.</li>
-            <li>Being the first to run Rust on the nRF52840 chip proved a real problem solving challenge.</li>
           </ul>
         </article>
       </section>

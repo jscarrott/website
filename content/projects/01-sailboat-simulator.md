@@ -7,6 +7,6 @@ emoji: "⛵"
 accent: orange
 demo: sail
 ---
-- Building a physics-based simulator to design, develop and test an autonomous sailboat before deploying to real hardware.
-- Ported the 6-degree-of-freedom (6-DOF) dynamics core to Rust from a published autonomous-sailing model (Sailing Team Darmstadt, IRSC 2018), and extended it with route-following, real nautical-chart navigation and a speed-polar calibration instrument.
-- Rust and Python, working toward calibrating the model against real-world data for a hardware retrofit and autonomous-control trials.
+- Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data.
+- Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32).
+- Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands.

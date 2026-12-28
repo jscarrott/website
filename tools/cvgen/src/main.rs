@@ -393,8 +393,9 @@ fn emit_typst(
     }
     o.push_str(")\n\n");
 
-    o.push_str("#section(\"Projects\")\n");
-    emit_typst_entries(&mut o, projects);
+    o.push_str("#section(\"Selected Projects\")\n");
+    // Keep the PDF to two pages. Filename order determines which projects lead.
+    emit_typst_entries(&mut o, &projects[..projects.len().min(4)]);
 
     o.push_str("#section(\"Education & Training\")\n");
     emit_typst_entries(&mut o, education);
