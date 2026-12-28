@@ -497,6 +497,11 @@ fn start() -> io::Result<()> {
         Ok(backend) => run(Terminal::new(WideGlyphFix::new(backend))?),
         Err(e) => {
             web_sys::console::warn_1(&format!("WebGL2 unavailable ({e}); using canvas").into());
+            // Ratzilla mounts the canvas before requesting a WebGL2 context.
+            // Leaving it in place pushes the fallback below the viewport.
+            if let Some(canvas) = terminal_canvas() {
+                canvas.remove();
+            }
             let backend =
                 CanvasBackend::new_with_options(CanvasBackendOptions::new().grid_id(ROOT_ID))?;
             run(Terminal::new(WideGlyphFix::new(backend))?)
