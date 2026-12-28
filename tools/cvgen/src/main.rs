@@ -1,9 +1,10 @@
 //! Content generator: the single source of truth lives in `content/*.md`.
 //!
 //! This tool parses that markdown (YAML frontmatter + markdown bullet lists)
-//! and emits two artifacts so the website and the CV can never drift:
+//! and emits three artifacts so the website and the CV can never drift:
 //!
 //!   * `jscarrott/src/generated_content.rs` — data the terminal site renders.
+//!   * `jscarrott/index.html`               — the plain HTML site.
 //!   * `cv.typ`                             — the Typst CV.
 //!
 //! Run `cargo run --manifest-path tools/cvgen/Cargo.toml` to regenerate, or
@@ -212,6 +213,7 @@ fn emit_entries_rust(o: &mut String, name: &str, entries: &[Entry]) {
 fn emit_rust(
     profile: &[(String, String)],
     about: &[String],
+    leadership: &[Skill],
     skills: &[Skill],
     experience: &[Entry],
     education: &[Entry],
@@ -249,15 +251,17 @@ fn emit_rust(
     }
     o.push_str("];\n\n");
 
-    o.push_str("pub const SKILLS: &[SkillCategory] = &[\n");
-    for s in skills {
-        o.push_str(&format!(
-            "    SkillCategory {{ name: \"{}\", items: \"{}\" }},\n",
-            rs(&s.name),
-            rs(&s.items)
-        ));
+    for (name, rows) in [("LEADERSHIP", leadership), ("SKILLS", skills)] {
+        o.push_str(&format!("pub const {name}: &[SkillCategory] = &[\n"));
+        for row in rows {
+            o.push_str(&format!(
+                "    SkillCategory {{ name: \"{}\", items: \"{}\" }},\n",
+                rs(&row.name),
+                rs(&row.items)
+            ));
+        }
+        o.push_str("];\n\n");
     }
-    o.push_str("];\n\n");
 
     emit_entries_rust(&mut o, "EXPERIENCE", experience);
     emit_entries_rust(&mut o, "EDUCATION", education);
@@ -289,7 +293,7 @@ const TYPST_HELPERS: &str = r###"#let dark = sys.inputs.at("theme", default: "li
 // tool names split across lines.
 #set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
 #set par(justify: false, leading: 0.72em)
-#set list(tight: false, spacing: 0.55em)
+#set list(tight: false, spacing: 1.25em)
 
 
 // Headings are sticky so they never end up alone at the bottom of a page.
@@ -552,6 +556,7 @@ fn html_skills(out: &mut String, skills: &[Skill]) {
 fn emit_cv_html(
     profile: &[(String, String)],
     about: &[String],
+    leadership: &[Skill],
     skills: &[Skill],
     experience: &[Entry],
     education: &[Entry],
@@ -605,6 +610,15 @@ fn emit_cv_html(
 
     html_about(&mut o, about);
     html_entries(&mut o, "Experience", experience);
+    o.push_str("      <section id=\"leadership\">\n        <h2>Technical Leadership</h2>\n");
+    for decision in leadership {
+        o.push_str(&format!(
+            "        <h3>{}</h3>\n        <p>{}</p>\n",
+            esc(&decision.name),
+            esc(&decision.items)
+        ));
+    }
+    o.push_str("      </section>\n");
     html_skills(&mut o, skills);
     html_entries(&mut o, "Projects", projects);
     html_entries(&mut o, "Education", education);
@@ -663,6 +677,8 @@ html[data-view="plain"] #terminal-root { display: none; }
 #cv ul { margin: 0; padding-left: 22px; }
 #cv li { margin-bottom: 6px; }
 #cv li strong { display: block; color: var(--yellow); font-weight: 600; }
+#leadership h3 { color: var(--yellow); font-size: 1rem; margin: 0; }
+#leadership p { margin: 0 0 16px; }
 dl.skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
 dl.skills dt { color: var(--frost); font-weight: 600; }
 dl.skills dd { margin: 0; }
@@ -677,6 +693,7 @@ dl.skills dd { margin: 0; }
 fn emit_index_html(
     profile: &[(String, String)],
     about: &[String],
+    leadership: &[Skill],
     skills: &[Skill],
     experience: &[Entry],
     education: &[Entry],
@@ -688,7 +705,7 @@ fn emit_index_html(
         field(profile, "last_name")
     );
     let position = field(profile, "cv_position");
-    let cv_body = emit_cv_html(profile, about, skills, experience, education, projects);
+    let cv_body = emit_cv_html(profile, about, leadership, skills, experience, education, projects);
 
     let mut o = String::new();
     o.push_str("<!doctype html>\n<html lang=\"en\">\n<head>\n");
@@ -755,6 +772,7 @@ fn main() {
 
     let profile = parse_profile(&fs::read_to_string(content.join("profile.yaml")).unwrap());
     let about = parse_about(&fs::read_to_string(content.join("about.md")).unwrap());
+    let leadership = parse_skills(&fs::read_to_string(content.join("leadership.md")).unwrap());
     let skills = parse_skills(&fs::read_to_string(content.join("skills.md")).unwrap());
     let cv_skills = parse_skills(&fs::read_to_string(content.join("cv-skills.md")).unwrap());
     let experience = parse_entries(&content.join("experience"));
@@ -764,7 +782,9 @@ fn main() {
     let outputs = [
         (
             root.join("jscarrott/src/generated_content.rs"),
-            emit_rust(&profile, &about, &skills, &experience, &education, &projects),
+            emit_rust(
+                &profile, &about, &leadership, &skills, &experience, &education, &projects,
+            ),
         ),
         (
             root.join("cv.typ"),
@@ -772,7 +792,9 @@ fn main() {
         ),
         (
             root.join("jscarrott/index.html"),
-            emit_index_html(&profile, &about, &skills, &experience, &education, &projects),
+            emit_index_html(
+                &profile, &about, &leadership, &skills, &experience, &education, &projects,
+            ),
         ),
     ];
 

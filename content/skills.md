@@ -1,6 +1,7 @@
 ---
 title: Skills
 ---
+- Technical Leadership & Architecture: Technical strategy, architecture decisions, cross-team planning, technology evaluation, migration and rollback planning, engineering standards and risk management
 - Systems Programming: Rust (Tokio async, FFI elimination, multi-call binaries, eBPF/XDP), C++, C
 - Rust Applications & UI: Loco, GPUI desktop apps, ratatui TUIs, WebAssembly (ratzilla)
 - Backend & APIs: Python (FastAPI, Pydantic v2, Celery, uv), MCP servers, OAuth 2.0/PKCE & SSO
@@ -11,6 +12,5 @@ title: Skills
 - Observability: Grafana, Datadog APM, statsd
 - Domain & Protocols: Rail network protocols, ELR/miles-and-chains, DPI/Suricata, SNMP, MQTT, ARP, GPS/NMEA/gpsd
 - Engineering Practice: Strangler-fig migration, TDD & BDD (Pytest, cargo test), Conventional Commits & release automation, ADRs, C4/D2 architecture modelling, secure-by-design
-- Leadership: Cross-platform roadmapping, technical-direction setting, migration & rollback planning, effort estimation
 - Project Organisation: GitHub Issues & Epics, JIRA, Confluence, Agile/SCRUM
 - Previously (not current): C#/WPF, F#, Java, PowerShell, SQL Server, NUnit, GoogleTest/GoogleMock, TeamCity, vSphere, packer/vagrant

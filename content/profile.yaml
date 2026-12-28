@@ -1,8 +1,8 @@
 first_name: John
 last_name: Scarrott
-site_position: "Platform Lead · Rust & Systems Engineer"
-tagline: "From embedded controllers to distributed infrastructure."
-cv_position: "Platform Lead · Rust & Systems Engineer"
+site_position: "Platform Lead · Systems Architecture & Rust Engineering"
+tagline: "Shaping technical direction from embedded systems to distributed infrastructure."
+cv_position: "Platform Lead · Systems Architecture & Rust Engineering"
 email: john@scarrotts.uk
 phone: "+44 7733 298950"
 location: "Barnstaple, Devon, UK"
@@ -10,4 +10,4 @@ homepage: "www.jscarrott.com"
 github: jscarrott
 linkedin: "John Scarrott"
 # Two-to-three-line profile at the top of the PDF CV.
-cv_summary: "Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I guide architectural decisions across on-train software and cloud services. My work focuses on high-performance networking, fault isolation and modernising live systems."
+cv_summary: "Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway cybersecurity. At RazorSecure, I lead technical decision-making across engineering teams and modernise systems already in service. I design and build software for both on-train networks and the cloud services that support them."

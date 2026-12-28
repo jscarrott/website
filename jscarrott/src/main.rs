@@ -72,16 +72,18 @@ enum Screen {
     Skills,
     Education,
     Projects,
+    Leadership,
 }
 
 impl Screen {
-    fn all() -> [Screen; 5] {
+    fn all() -> [Screen; 6] {
         [
             Screen::About,
             Screen::Experience,
             Screen::Skills,
             Screen::Education,
             Screen::Projects,
+            Screen::Leadership,
         ]
     }
 
@@ -93,6 +95,7 @@ impl Screen {
             Screen::Skills => "Skills",
             Screen::Education => "Education",
             Screen::Projects => "Projects",
+            Screen::Leadership => "Technical Leadership",
         }
     }
 
@@ -105,6 +108,7 @@ impl Screen {
             Screen::Skills => Some("skills"),
             Screen::Education => Some("education"),
             Screen::Projects => Some("projects"),
+            Screen::Leadership => Some("leadership"),
         }
     }
 
@@ -120,6 +124,7 @@ impl Screen {
             Screen::Skills => "Technical Skills",
             Screen::Education => "Education & Training",
             Screen::Projects => "Projects & Contributions",
+            Screen::Leadership => self.title(),
             Screen::Welcome => "Welcome",
         }
     }
@@ -405,8 +410,7 @@ impl App {
         }
     }
 
-    /// True when the active view is a free-scrolling text view (focus / About /
-    /// Skills) rather than a selectable list.
+    /// True when the active view displays scrollable text.
     fn is_scroll_view(&self) -> bool {
         if self.is_section() {
             self.level == Level::Focus
@@ -964,6 +968,7 @@ where
                 KeyCode::Char('3') => app.goto_section(Screen::Skills),
                 KeyCode::Char('4') => app.goto_section(Screen::Education),
                 KeyCode::Char('5') => app.goto_section(Screen::Projects),
+                KeyCode::Char('6') => app.goto_section(Screen::Leadership),
                 _ => {}
             }
             push_route(&app);
@@ -1176,7 +1181,7 @@ fn ui(
     match app.screen {
         Screen::Welcome => render_welcome(f, app, regions, toys),
         Screen::About => render_about(f, app, regions, scroll_max, toys),
-        Screen::Skills => render_skills(f, app, regions, scroll_max, toys),
+        Screen::Skills | Screen::Leadership => render_skills(f, app, regions, scroll_max, toys),
         _ => match app.level {
             Level::List => render_list(f, app, regions, toys),
             Level::Detail => render_detail(f, app, regions, toys),
@@ -1234,7 +1239,7 @@ fn section_toy(app: &App) -> Option<(toys::Toy, &'static str)> {
         )),
         Screen::Skills => Some((toys::Toy::Ferris, " Ferris · click for a skill ")),
         Screen::Education => Some((toys::Toy::Life, " Game of Life · click to drop a glider ")),
-        Screen::Projects | Screen::Welcome => None,
+        Screen::Projects | Screen::Welcome | Screen::Leadership => None,
     }
 }
 
@@ -1366,19 +1371,21 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
     let area = f.area();
 
     // Contact details sit on two lines, or stack one per line on phones.
+    let header_width = area.width.saturating_sub(4).max(1);
     let mut header_lines = vec![
-        Line::from(""),
         Line::from(PROFILE.name).style(Style::default().fg(FROST).add_modifier(Modifier::BOLD)),
     ];
     let role_style = Style::default().fg(Color::Rgb(235, 203, 139));
-    if usize::from(area.width.saturating_sub(4)) < PROFILE.position.chars().count() {
+    if PROFILE.position.width() > usize::from(header_width) {
         for part in PROFILE.position.split(" · ") {
-            header_lines.push(Line::from(part).style(role_style));
+            for line in wrap_text(part, header_width) {
+                header_lines.push(Line::from(line).style(role_style));
+            }
         }
     } else {
         header_lines.push(Line::from(PROFILE.position).style(role_style));
     }
-    for line in wrap_text(PROFILE.tagline, area.width.saturating_sub(4).max(1)) {
+    for line in wrap_text(PROFILE.tagline, header_width) {
         header_lines.push(Line::from(line).style(Style::default().fg(NORD4)));
     }
     // Full https:// URLs so the WebGL2 backend makes them clickable.
@@ -1403,8 +1410,13 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
             Line::from(format!("📱 {}  📍 {}", PROFILE.phone, PROFILE.location)),
         ]);
     }
-    header_lines.push(Line::from(""));
-    let header_rows = header_lines.len() as u16 + 2;
+    // On short displays, shrink the margins before clipping any menu items.
+    let screens = Screen::all();
+    let menu_rows = screens.len() as u16 + 2;
+    let max_header = area.height.saturating_sub(menu_rows + 3);
+    let text_rows = header_lines.len() as u16;
+    let padding = (max_header.saturating_sub(text_rows) / 2).min(2);
+    let header_rows = (text_rows + 2 * padding).min(max_header);
     // Explicit base colour: unstyled spans would otherwise keep the sea's dim fg.
     let header_text = Text::from(header_lines).style(Style::default().fg(NORD6));
 
@@ -1412,7 +1424,7 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
         .direction(Direction::Vertical)
         .constraints([
             Constraint::Length(header_rows),
-            Constraint::Min(8),
+            Constraint::Min(menu_rows),
             Constraint::Length(3),
         ])
         .split(area);
@@ -1422,11 +1434,10 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
         header_text.centered(),
         main_layout[0].inner(Margin {
             horizontal: 2,
-            vertical: 1,
+            vertical: padding,
         }),
     );
 
-    let screens = Screen::all();
     let menu_items: Vec<ListItem> = screens
         .iter()
         .enumerate()
@@ -1447,14 +1458,14 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
 
     let body = main_layout[1].inner(Margin {
         horizontal: 2,
-        vertical: 1,
+        vertical: u16::from(main_layout[1].height >= menu_rows + 2),
     });
     let width = body.width.min(76);
     let menu_area = Rect::new(
         body.x + (body.width - width) / 2,
         body.y,
         width,
-        body.height.min(screens.len() as u16 + 2),
+        body.height.min(menu_rows),
     );
     let top = menu_area.bottom() + 1;
     let height = body.bottom().saturating_sub(top).min(18);
@@ -1502,7 +1513,7 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
             horizontal: 2,
             vertical: 0,
         }),
-        "↑↓/Click Select • Enter Open • 1-5 Jump • Q Home",
+        "↑↓/Click Select • Enter Open • 1-6 Jump • Q Home",
         &[
             (labels[0], ClickAction::DownloadCv(CV_PDF)),
             (labels[1], ClickAction::DownloadCv(DARK_CV_PDF)),
@@ -1857,7 +1868,11 @@ fn render_skills(
 
     let palette = ["yellow", "green", "purple", "blue", "teal", "red", "orange"];
     let mut lines: Vec<Line> = Vec::new();
-    for (i, cat) in gc::SKILLS.iter().enumerate() {
+    let categories = match app.screen {
+        Screen::Leadership => gc::LEADERSHIP,
+        _ => gc::SKILLS,
+    };
+    for (i, cat) in categories.iter().enumerate() {
         let accent = accent_color(palette[i % palette.len()]);
         lines.push(
             Line::from(cat.name).style(Style::default().fg(accent).add_modifier(Modifier::BOLD)),
@@ -1866,10 +1881,14 @@ fn render_skills(
         lines.push(Line::from(""));
     }
 
-    let (text_area, toy_area) = with_toy_column(body_area.inner(Margin {
-        horizontal: 2,
-        vertical: 1,
-    }));
+    let (text_area, toy_area) = if app.screen == Screen::Leadership {
+        (centered_column(body_area, 80, 2, 1), None)
+    } else {
+        with_toy_column(body_area.inner(Margin {
+            horizontal: 2,
+            vertical: 1,
+        }))
+    };
     if let Some(toy) = toy_area {
         toy_panel(f, toy, app, regions, toys);
     }
@@ -1950,6 +1969,68 @@ mod tests {
     }
 
     #[test]
+    fn leadership_is_a_scrollable_section_with_a_direct_route() {
+        let mut app = App::new();
+        app.apply_route("#leadership");
+        assert_eq!(app.screen, Screen::Leadership);
+        assert_eq!(app.selected_menu, 5);
+        assert_eq!(app.route(), "leadership");
+        assert!(app.is_scroll_view());
+
+        let mut terminal = Terminal::new(TestBackend::new(80, 20)).unwrap();
+        let mut toys = toys::Toys::new();
+        let scroll_max = Cell::new(0);
+        terminal
+            .draw(|f| ui(f, &app, &Regions::default(), &scroll_max, &mut toys, 0.0))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(|c| c.symbol())
+            .collect();
+        assert!(text.contains("Technical Leadership"));
+        assert!(text.contains(gc::LEADERSHIP[0].name));
+        assert!(scroll_max.get() > 0);
+        app.step(true, scroll_max.get());
+        assert_eq!(app.scroll, 1);
+        app.back();
+        assert_eq!(app.screen, Screen::Welcome);
+    }
+
+    #[test]
+    fn short_narrow_welcome_preserves_the_role_and_all_six_actions() {
+        let mut terminal = Terminal::new(TestBackend::new(36, 24)).unwrap();
+        let mut app = App::new();
+        let regions = Regions::default();
+        let mut toys = toys::Toys::new();
+        terminal
+            .draw(|f| render_welcome(f, &app, &regions, &mut toys))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(|c| c.symbol())
+            .collect();
+        for word in PROFILE.position.split_whitespace().filter(|w| *w != "·") {
+            assert!(text.contains(word), "missing role word: {word}");
+        }
+        let regions = regions.borrow();
+        for (i, screen) in Screen::all().iter().enumerate() {
+            assert!(text.contains(&format!("{}. {}", i + 1, screen.title())));
+            let (_, action) = regions
+                .iter()
+                .find(|(_, a)| matches!(a, ClickAction::Goto(s) if s == screen))
+                .unwrap();
+            app.activate(*action);
+            assert_eq!(app.screen, *screen);
+        }
+    }
+
+    #[test]
     fn welcome_chart_fits_available_space_and_opens_the_sailboat() {
         for (width, height, show_chart) in [(118, 40, true), (46, 44, true), (46, 24, false)] {
             let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
@@ -1966,7 +2047,11 @@ mod tests {
                         && matches!(action, ClickAction::DownloadCv(url) if *url == path)
                 }));
             }
-            assert!(regions.iter().any(|(_, action)| matches!(action, ClickAction::PlainView)));
+            assert!(
+                regions
+                    .iter()
+                    .any(|(_, action)| matches!(action, ClickAction::PlainView))
+            );
             let chart = regions
                 .iter()
                 .find(|(_, a)| matches!(a, ClickAction::OpenDemo));
