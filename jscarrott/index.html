@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>John Scarrott — Platform Lead · Rust &amp; Embedded Systems Engineer</title>
-  <meta name="description" content="John Scarrott — Platform Lead · Rust &amp; Embedded Systems Engineer. Interactive terminal CV with a plain-text view." />
+  <title>John Scarrott — Platform Lead · Rust &amp; Systems Engineer</title>
+  <meta name="description" content="John Scarrott — Platform Lead · Rust &amp; Systems Engineer. Interactive terminal CV with a plain-text view." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/fira_code.min.css" />
   <style>
 :root {
@@ -57,7 +57,7 @@ html[data-view="plain"] #terminal-root { display: none; }
 .entry .meta { color: var(--nord3); font-size: .85rem; margin: 2px 0 8px; }
 #cv ul { margin: 0; padding-left: 22px; }
 #cv li { margin-bottom: 6px; }
-#cv li strong { color: var(--yellow); font-weight: 600; }
+#cv li strong { display: block; color: var(--yellow); font-weight: 600; }
 dl.skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
 dl.skills dt { color: var(--frost); font-weight: 600; }
 dl.skills dd { margin: 0; }
@@ -82,7 +82,8 @@ dl.skills dd { margin: 0; }
   <main id="cv">
       <header class="cv-header">
         <h1>John <span class="accent">Scarrott</span></h1>
-        <p class="tagline">Platform Lead · Rust &amp; Embedded Systems Engineer</p>
+        <p class="tagline">Platform Lead · Rust &amp; Systems Engineer</p>
+        <p>From embedded controllers to distributed infrastructure.</p>
         <p class="contact">
           <a href="mailto:john@scarrotts.uk">john@scarrotts.uk</a>
           <span>+44 7733 298950</span>
@@ -94,18 +95,10 @@ dl.skills dd { margin: 0; }
       </header>
       <section id="about">
         <h2>About</h2>
-        <p>I build software from microcontrollers to cloud platforms, with a focus on performance, reliability and safety-critical systems.</p>
-        <p>I'm a software engineer and platform lead at RazorSecure, where we build intrusion detection for the rail industry — on-train agents reporting back to a wayside and cloud platform. I set the technical direction across our platforms, led the migration of our on-train detection agent from Python to Rust, and build the internal tooling our engineers and testers rely on day to day.</p>
-        <p>I've been building software professionally for over a decade. I started out in safety-critical embedded systems — helicopter health monitoring written to DO-178 — before moving into high-performance networking, security and cloud-native infrastructure. These days I work mostly in Rust and Python, and I'm at my best on low-level, performance-sensitive problems and the tooling and systems around them.</p>
-        <p>What I tend to focus on:</p>
-        <ul>
-          <li>High-performance, zero-copy network programming in Rust</li>
-          <li>Cloud-native platform and release engineering (Kubernetes, Helm, Terraform)</li>
-          <li>Technical leadership and cross-platform architecture</li>
-          <li>Pragmatic migrations — modernising real systems without big-bang rewrites</li>
-          <li>Developer and test tooling — from terminal UIs to full-stack internal platforms</li>
-        </ul>
-        <p>Outside work I build things for fun — at the moment a physics simulator for testing an autonomous sailboat — and contribute to open source.</p>
+        <p>I'm John, a software engineer and platform lead based in North Devon.</p>
+        <p>I build software that helps people understand what's happening inside machines. I started out writing software to measure helicopter vibration. These days I look for signs of trouble in the network traffic on trains.</p>
+        <p>At RazorSecure, I lead the design of the software on board each train and the services that support it. I led the move from Python to Rust for our intrusion detection agent, which now runs on more than 1,000 trains.</p>
+        <p>Outside work, I'm building an autonomous sailboat, experimenting with embedded Rust and occasionally turning perfectly ordinary websites into terminals.</p>
       </section>
       <section id="experience">
         <h2>Experience</h2>
@@ -113,24 +106,25 @@ dl.skills dd { margin: 0; }
           <h3>🚀 Senior Rust Software Engineer &amp; Platform Lead<span class="org"> — RazorSecure</span></h3>
           <p class="meta">December 2019 – Present · Remote</p>
           <ul>
-            <li><strong>Platform technical lead:</strong> Set the technical direction for the product and a small engineering team, and own the cross-platform roadmap across the on-train agent, frontend and backend platforms, so an architectural decision on one doesn't break another. Recent designs include push-based configuration management, offline (air-gapped) agent deployment and an RBAC migration.</li>
-            <li><strong>Rust rewrite of the on-train detection agent:</strong> Led the agent's migration from Python to Rust, now complete and running on 1,000+ trains, as an incremental strangler-fig rewrite that shipped one stage per sprint with no big-bang cutover. Built a supervised Tokio runtime in which a faulty monitor restarts rather than taking the agent down, reached parity across the full monitor suite, replaced C-FFI dependencies with pure Rust, and productionised rail-network protocol monitoring end to end.</li>
-            <li><strong>High-performance detection core:</strong> Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway.</li>
-            <li><strong>Cloud portability, on-prem and release engineering:</strong> Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux).</li>
-            <li><strong>Data-store performance and observability:</strong> Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing.</li>
-            <li><strong>Test-evidence platform:</strong> Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record.</li>
-            <li><strong>Engineering and test tooling:</strong> Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI.</li>
+            <li><strong>Railway security</strong> I lead the architecture and development of our on-train software and the services behind it. I designed ways to update the software on trains that have no internet connection.</li>
+            <li><strong>Moving a live system to Rust</strong> I led the migration of our intrusion detection agent from Python to Rust. We replaced one component each sprint while the rest of the system kept running. The Rust agent now runs on more than 1,000 trains.</li>
+            <li><strong>Keeping the agent running</strong> I built a supervisor in Tokio so a failing monitor can restart independently. I also replaced C dependencies with Rust implementations.</li>
+            <li><strong>Inspecting network traffic</strong> I built a zero-copy packet inspection library in Rust. With eBPF and XDP acceleration, it sustained over a million packets per second with sub-microsecond latency. I also built a firewall for an embedded rail security gateway.</li>
+            <li><strong>Deploying at the customer’s site</strong> I brought around 18 services into a single Helm chart. We can deploy the platform on Azure or in a customer’s own Kubernetes cluster, even without internet access.</li>
+            <li><strong>Processing large batches of alerts</strong> Our PostgreSQL jobs were running out of memory. I led changes to indexing, partition pruning and bulk inserts that stopped those failures.</li>
+            <li><strong>Testing a train without a train</strong> I built tools that simulate journeys along real rail routes, generating GPS readings and network traffic. Our automated tests also exercise a real MQTT broker in CI.</li>
+            <li><strong>Following a requirement through to sign-off</strong> I built the Rust and React application we use for all manual testing. Teams can trace a requirement to a test plan, record evidence, sign off results and export a PDF report.</li>
           </ul>
         </article>
         <article class="entry" id="experience/helitune">
           <h3>⚙️ Software Engineer<span class="org"> — Helitune/Beran Instruments</span></h3>
           <p class="meta">June 2015 – December 2019 · Torrington, North Devon</p>
           <ul>
-            <li><strong>Next-generation protection and condition monitoring:</strong> Development and systems engineering of a next-generation system for large-plant monitoring. Championed the use of Rust for several of the system modules, running a dockerised signal-processing and logging system on an embedded target — being deployed at the NASA Ames Research Center.</li>
-            <li><strong>Rotor Track and Balance systems:</strong> Developed and maintained a best-in-class RTB system in both carry-on and permanent-fit configurations, written to DO-178 Level C and D.</li>
-            <li><strong>Modular C++ signal-processing system:</strong> Designed an all-new, module-based C++ signal-processing system that let existing and new products move onto a single platform. Being easily testable and replaceable, it shortened development time, made the system more robust, and fit well with agile working.</li>
-            <li><strong>C#/WPF applications:</strong> Developed and maintained several large (100,000+ line) C#/WPF projects across the whole software lifecycle, and built a configuration-driven automated test application that saved hundreds of hours and caught production faults before release.</li>
-            <li><strong>Version control and CI:</strong> Led the company's move from TFS to Git — teaching teams distributed version control and introducing code review — and built the CI workflow around it with packer/vagrant, vSphere and TeamCity.</li>
+            <li><strong>Helicopter vibration</strong> I worked on portable and permanently installed systems that help engineers track and balance helicopter rotors. We developed the software to DO-178 Levels C and D.</li>
+            <li><strong>Monitoring machinery</strong> I helped design a system for monitoring large industrial equipment. I introduced Rust for embedded signal processing and logging on a project for NASA Ames Research Center.</li>
+            <li><strong>Sharing signal processing code</strong> I designed a modular C++ platform so several products could use the same processing code. We could test and replace each module independently.</li>
+            <li><strong>Catching faults before release</strong> I built an automated test application that saved hundreds of hours of manual work. I also maintained C# and WPF applications of more than 100,000 lines.</li>
+            <li><strong>Changing how we shipped software</strong> I led the move from TFS to Git, taught colleagues how to review changes and built our continuous integration workflow with TeamCity.</li>
           </ul>
         </article>
       </section>
@@ -171,79 +165,78 @@ dl.skills dd { margin: 0; }
           <h3>⛵ Author<span class="org"> — STDA Sailboat Simulator</span></h3>
           <p class="meta">2023 – Present · GitHub</p>
           <ul>
-            <li>Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data.</li>
-            <li>Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32).</li>
-            <li>Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands.</li>
+            <li><strong>How do you test an autonomous sailboat without putting it in the water?</strong> I built a simulator to see how the boat follows a route on a nautical chart before I try it on the water.</li>
+            <li><strong>From the laptop to the boat</strong> I ported a six-degree-of-freedom sailing model to Rust. I wrote the heading and sail trim controller as a no_std Rust crate. It runs on both my laptop and an nRF52840 microcontroller.</li>
+            <li><strong>Testing the real controller</strong> The simulator sends sensor readings over USB. The board runs the autopilot and sends rudder and sail commands back. I can test the hardware while the boat stays on my desk.</li>
           </ul>
         </article>
         <article class="entry" id="projects/website">
           <h3>💻 Author<span class="org"> — Interactive Terminal Portfolio</span></h3>
           <p class="meta">2026 · GitHub</p>
           <ul>
-            <li>Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo.</li>
-            <li>Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst.</li>
+            <li><strong>Why a terminal?</strong> I wanted visitors to be able to steer a boat while reading about the software behind it. I built this site in Rust with Ratzilla and WebAssembly.</li>
+            <li>I keep the content in Markdown. A Rust program turns it into the interactive site, a plain HTML version and a PDF I can send with a job application.</li>
           </ul>
         </article>
         <article class="entry" id="projects/homebox-addon">
           <h3>🏠 Author<span class="org"> — Homebox Home Assistant Add-on</span></h3>
           <p class="meta">2025 – Present · GitHub</p>
           <ul>
-            <li>Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor.</li>
-            <li>My most-starred public project, used by the wider Home Assistant community.</li>
-            <li>Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements.</li>
+            <li>I wanted people to be able to install Homebox, a home inventory app, directly from Home Assistant. I packaged it as an add-on and automated checks for new releases.</li>
+            <li><strong>When an update breaks startup</strong> One release needed permission to lock the SQLite database. Another changed its configuration requirements. I fixed both in the add-on so users could keep their existing inventories.</li>
           </ul>
         </article>
         <article class="entry" id="projects/hyperlocal">
           <h3>📍 Author<span class="org"> — Hyperlocal</span></h3>
           <p class="meta">2026 · GitHub</p>
           <ul>
-            <li>Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group.</li>
+            <li>I wanted to share a note like “great coffee, skip the lunch” with friends without publishing a public review. I built a map where invited groups can collect notes and ratings for the same place.</li>
+            <li>I used AT Protocol Spaces to keep each group’s recommendations private.</li>
           </ul>
         </article>
         <article class="entry" id="projects/nrf52-hal">
           <h3>🔧 Contributor<span class="org"> — Rust nRF52 HAL</span></h3>
           <p class="meta">2018 – Present · GitHub</p>
           <ul>
-            <li>Contributed to the Rust hardware abstraction layer for Nordic microcontrollers and brought up Rust on the nRF52840.</li>
+            <li>I helped bring Rust to the nRF52840 by contributing to the hardware abstraction layer for Nordic microcontrollers.</li>
           </ul>
         </article>
         <article class="entry" id="projects/mdbook-combiner">
           <h3>📖 Author<span class="org"> — mdBook combiner</span></h3>
           <p class="meta">2023 – Present · GitHub</p>
           <ul>
-            <li>Small tool that combines mdBooks from multiple repositories into one site, shipped through automated releases.</li>
+            <li>I built a tool that brings documentation from several repositories into a single mdBook site, so readers can browse it all in one place.</li>
           </ul>
         </article>
         <article class="entry" id="projects/jjui-plugin-manager">
           <h3>🔌 Author<span class="org"> — jjui-pm</span></h3>
           <p class="meta">2026 – Present · GitHub</p>
           <ul>
-            <li>CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system.</li>
-            <li>Manages Lua plugins by reading and modifying the jjui config file; installable via cargo.</li>
+            <li>I wrote a Rust command-line tool to install and manage Lua plugins for jjui, a terminal interface for Jujutsu. It updates the configuration file for me.</li>
           </ul>
         </article>
       </section>
       <section id="education">
         <h2>Education</h2>
         <article class="entry" id="education/open-university">
-          <h3>🎓 BSc. in Computing and Psychology<span class="org"> — The Open University</span></h3>
+          <h3>🎓 BSc in Computing and Psychology<span class="org"> — The Open University</span></h3>
           <p class="meta">2011 – 2015 · England</p>
           <ul>
-            <li>Software development and the psychology behind user interface design</li>
+            <li>Software development and the psychology behind user interface design.</li>
           </ul>
         </article>
         <article class="entry" id="education/c-realtime">
           <h3>⚡ C for Real-Time Developers<span class="org"> — Feabhas</span></h3>
           <p class="meta">2016 · Royal Wootton Bassett</p>
           <ul>
-            <li>Intensive five day course on writing low-level C with and without a real time operating system.</li>
+            <li>Five-day course on writing low-level C with and without a real-time operating system.</li>
           </ul>
         </article>
         <article class="entry" id="education/advanced-cpp">
           <h3>🔧 Advanced C++ Development<span class="org"> — Feabhas</span></h3>
           <p class="meta">2016 · Royal Wootton Bassett</p>
           <ul>
-            <li>Five-day course on C++ for micro-controllers: its pitfalls and advanced features.</li>
+            <li>Five-day course on C++ for microcontrollers, covering advanced features and common pitfalls.</li>
           </ul>
         </article>
       </section>

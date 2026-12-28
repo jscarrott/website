@@ -6,6 +6,7 @@
 pub struct Profile {
     pub name: &'static str,
     pub position: &'static str,
+    pub tagline: &'static str,
     pub email: &'static str,
     pub phone: &'static str,
     pub homepage: &'static str,
@@ -37,7 +38,8 @@ pub struct SkillCategory {
 
 pub const PROFILE: Profile = Profile {
     name: "John Scarrott",
-    position: "Platform Lead • Rust & Embedded Systems Engineer",
+    position: "Platform Lead · Rust & Systems Engineer",
+    tagline: "From embedded controllers to distributed infrastructure.",
     email: "john@scarrotts.uk",
     phone: "+44 7733 298950",
     homepage: "www.jscarrott.com",
@@ -46,29 +48,13 @@ pub const PROFILE: Profile = Profile {
 };
 
 pub const ABOUT: &[&str] = &[
-    "I build software from microcontrollers to cloud platforms, with a focus on performance, reliability and safety-critical systems.",
+    "I'm John, a software engineer and platform lead based in North Devon.",
     "",
-    "I'm a software engineer and platform lead at RazorSecure, where we build intrusion",
-    "detection for the rail industry — on-train agents reporting back to a wayside and",
-    "cloud platform. I set the technical direction across our platforms, led the",
-    "migration of our on-train detection agent from Python to Rust, and build the",
-    "internal tooling our engineers and testers rely on day to day.",
+    "I build software that helps people understand what's happening inside machines. I started out writing software to measure helicopter vibration. These days I look for signs of trouble in the network traffic on trains.",
     "",
-    "I've been building software professionally for over a decade. I started out in",
-    "safety-critical embedded systems — helicopter health monitoring written to DO-178 —",
-    "before moving into high-performance networking, security and cloud-native",
-    "infrastructure. These days I work mostly in Rust and Python, and I'm at my best on",
-    "low-level, performance-sensitive problems and the tooling and systems around them.",
+    "At RazorSecure, I lead the design of the software on board each train and the services that support it. I led the move from Python to Rust for our intrusion detection agent, which now runs on more than 1,000 trains.",
     "",
-    "What I tend to focus on:",
-    "• High-performance, zero-copy network programming in Rust",
-    "• Cloud-native platform and release engineering (Kubernetes, Helm, Terraform)",
-    "• Technical leadership and cross-platform architecture",
-    "• Pragmatic migrations — modernising real systems without big-bang rewrites",
-    "• Developer and test tooling — from terminal UIs to full-stack internal platforms",
-    "",
-    "Outside work I build things for fun — at the moment a physics simulator for testing",
-    "an autonomous sailboat — and contribute to open source.",
+    "Outside work, I'm building an autonomous sailboat, experimenting with embedded Rust and occasionally turning perfectly ordinary websites into terminals.",
 ];
 
 pub const SKILLS: &[SkillCategory] = &[
@@ -98,13 +84,14 @@ pub const EXPERIENCE: &[Entry] = &[
         accent: "yellow",
         demo: "",
         bullets: &[
-            Bullet { lead: "Platform technical lead:", rest: "Set the technical direction for the product and a small engineering team, and own the cross-platform roadmap across the on-train agent, frontend and backend platforms, so an architectural decision on one doesn't break another. Recent designs include push-based configuration management, offline (air-gapped) agent deployment and an RBAC migration." },
-            Bullet { lead: "Rust rewrite of the on-train detection agent:", rest: "Led the agent's migration from Python to Rust, now complete and running on 1,000+ trains, as an incremental strangler-fig rewrite that shipped one stage per sprint with no big-bang cutover. Built a supervised Tokio runtime in which a faulty monitor restarts rather than taking the agent down, reached parity across the full monitor suite, replaced C-FFI dependencies with pure Rust, and productionised rail-network protocol monitoring end to end." },
-            Bullet { lead: "High-performance detection core:", rest: "Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway." },
-            Bullet { lead: "Cloud portability, on-prem and release engineering:", rest: "Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux)." },
-            Bullet { lead: "Data-store performance and observability:", rest: "Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing." },
-            Bullet { lead: "Test-evidence platform:", rest: "Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record." },
-            Bullet { lead: "Engineering and test tooling:", rest: "Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI." },
+            Bullet { lead: "Railway security", rest: "I lead the architecture and development of our on-train software and the services behind it. I designed ways to update the software on trains that have no internet connection." },
+            Bullet { lead: "Moving a live system to Rust", rest: "I led the migration of our intrusion detection agent from Python to Rust. We replaced one component each sprint while the rest of the system kept running. The Rust agent now runs on more than 1,000 trains." },
+            Bullet { lead: "Keeping the agent running", rest: "I built a supervisor in Tokio so a failing monitor can restart independently. I also replaced C dependencies with Rust implementations." },
+            Bullet { lead: "Inspecting network traffic", rest: "I built a zero-copy packet inspection library in Rust. With eBPF and XDP acceleration, it sustained over a million packets per second with sub-microsecond latency. I also built a firewall for an embedded rail security gateway." },
+            Bullet { lead: "Deploying at the customer’s site", rest: "I brought around 18 services into a single Helm chart. We can deploy the platform on Azure or in a customer’s own Kubernetes cluster, even without internet access." },
+            Bullet { lead: "Processing large batches of alerts", rest: "Our PostgreSQL jobs were running out of memory. I led changes to indexing, partition pruning and bulk inserts that stopped those failures." },
+            Bullet { lead: "Testing a train without a train", rest: "I built tools that simulate journeys along real rail routes, generating GPS readings and network traffic. Our automated tests also exercise a real MQTT broker in CI." },
+            Bullet { lead: "Following a requirement through to sign-off", rest: "I built the Rust and React application we use for all manual testing. Teams can trace a requirement to a test plan, record evidence, sign off results and export a PDF report." },
         ],
     },
     Entry {
@@ -117,11 +104,11 @@ pub const EXPERIENCE: &[Entry] = &[
         accent: "green",
         demo: "",
         bullets: &[
-            Bullet { lead: "Next-generation protection and condition monitoring:", rest: "Development and systems engineering of a next-generation system for large-plant monitoring. Championed the use of Rust for several of the system modules, running a dockerised signal-processing and logging system on an embedded target — being deployed at the NASA Ames Research Center." },
-            Bullet { lead: "Rotor Track and Balance systems:", rest: "Developed and maintained a best-in-class RTB system in both carry-on and permanent-fit configurations, written to DO-178 Level C and D." },
-            Bullet { lead: "Modular C++ signal-processing system:", rest: "Designed an all-new, module-based C++ signal-processing system that let existing and new products move onto a single platform. Being easily testable and replaceable, it shortened development time, made the system more robust, and fit well with agile working." },
-            Bullet { lead: "C#/WPF applications:", rest: "Developed and maintained several large (100,000+ line) C#/WPF projects across the whole software lifecycle, and built a configuration-driven automated test application that saved hundreds of hours and caught production faults before release." },
-            Bullet { lead: "Version control and CI:", rest: "Led the company's move from TFS to Git — teaching teams distributed version control and introducing code review — and built the CI workflow around it with packer/vagrant, vSphere and TeamCity." },
+            Bullet { lead: "Helicopter vibration", rest: "I worked on portable and permanently installed systems that help engineers track and balance helicopter rotors. We developed the software to DO-178 Levels C and D." },
+            Bullet { lead: "Monitoring machinery", rest: "I helped design a system for monitoring large industrial equipment. I introduced Rust for embedded signal processing and logging on a project for NASA Ames Research Center." },
+            Bullet { lead: "Sharing signal processing code", rest: "I designed a modular C++ platform so several products could use the same processing code. We could test and replace each module independently." },
+            Bullet { lead: "Catching faults before release", rest: "I built an automated test application that saved hundreds of hours of manual work. I also maintained C# and WPF applications of more than 100,000 lines." },
+            Bullet { lead: "Changing how we shipped software", rest: "I led the move from TFS to Git, taught colleagues how to review changes and built our continuous integration workflow with TeamCity." },
         ],
     },
 ];
@@ -129,7 +116,7 @@ pub const EXPERIENCE: &[Entry] = &[
 pub const EDUCATION: &[Entry] = &[
     Entry {
         slug: "open-university",
-        title: "BSc. in Computing and Psychology",
+        title: "BSc in Computing and Psychology",
         org: "The Open University",
         location: "England",
         date: "2011 – 2015",
@@ -137,7 +124,7 @@ pub const EDUCATION: &[Entry] = &[
         accent: "yellow",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Software development and the psychology behind user interface design" },
+            Bullet { lead: "", rest: "Software development and the psychology behind user interface design." },
         ],
     },
     Entry {
@@ -150,7 +137,7 @@ pub const EDUCATION: &[Entry] = &[
         accent: "green",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Intensive five day course on writing low-level C with and without a real time operating system." },
+            Bullet { lead: "", rest: "Five-day course on writing low-level C with and without a real-time operating system." },
         ],
     },
     Entry {
@@ -163,7 +150,7 @@ pub const EDUCATION: &[Entry] = &[
         accent: "blue",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Five-day course on C++ for micro-controllers: its pitfalls and advanced features." },
+            Bullet { lead: "", rest: "Five-day course on C++ for microcontrollers, covering advanced features and common pitfalls." },
         ],
     },
 ];
@@ -179,9 +166,9 @@ pub const PROJECTS: &[Entry] = &[
         accent: "orange",
         demo: "sail",
         bullets: &[
-            Bullet { lead: "", rest: "Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data." },
-            Bullet { lead: "", rest: "Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32)." },
-            Bullet { lead: "", rest: "Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands." },
+            Bullet { lead: "How do you test an autonomous sailboat without putting it in the water?", rest: "I built a simulator to see how the boat follows a route on a nautical chart before I try it on the water." },
+            Bullet { lead: "From the laptop to the boat", rest: "I ported a six-degree-of-freedom sailing model to Rust. I wrote the heading and sail trim controller as a no_std Rust crate. It runs on both my laptop and an nRF52840 microcontroller." },
+            Bullet { lead: "Testing the real controller", rest: "The simulator sends sensor readings over USB. The board runs the autopilot and sends rudder and sail commands back. I can test the hardware while the boat stays on my desk." },
         ],
     },
     Entry {
@@ -194,8 +181,8 @@ pub const PROJECTS: &[Entry] = &[
         accent: "teal",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo." },
-            Bullet { lead: "", rest: "Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst." },
+            Bullet { lead: "Why a terminal?", rest: "I wanted visitors to be able to steer a boat while reading about the software behind it. I built this site in Rust with Ratzilla and WebAssembly." },
+            Bullet { lead: "", rest: "I keep the content in Markdown. A Rust program turns it into the interactive site, a plain HTML version and a PDF I can send with a job application." },
         ],
     },
     Entry {
@@ -208,9 +195,8 @@ pub const PROJECTS: &[Entry] = &[
         accent: "purple",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor." },
-            Bullet { lead: "", rest: "My most-starred public project, used by the wider Home Assistant community." },
-            Bullet { lead: "", rest: "Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements." },
+            Bullet { lead: "", rest: "I wanted people to be able to install Homebox, a home inventory app, directly from Home Assistant. I packaged it as an add-on and automated checks for new releases." },
+            Bullet { lead: "When an update breaks startup", rest: "One release needed permission to lock the SQLite database. Another changed its configuration requirements. I fixed both in the add-on so users could keep their existing inventories." },
         ],
     },
     Entry {
@@ -223,7 +209,8 @@ pub const PROJECTS: &[Entry] = &[
         accent: "purple",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group." },
+            Bullet { lead: "", rest: "I wanted to share a note like “great coffee, skip the lunch” with friends without publishing a public review. I built a map where invited groups can collect notes and ratings for the same place." },
+            Bullet { lead: "", rest: "I used AT Protocol Spaces to keep each group’s recommendations private." },
         ],
     },
     Entry {
@@ -236,7 +223,7 @@ pub const PROJECTS: &[Entry] = &[
         accent: "green",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Contributed to the Rust hardware abstraction layer for Nordic microcontrollers and brought up Rust on the nRF52840." },
+            Bullet { lead: "", rest: "I helped bring Rust to the nRF52840 by contributing to the hardware abstraction layer for Nordic microcontrollers." },
         ],
     },
     Entry {
@@ -249,7 +236,7 @@ pub const PROJECTS: &[Entry] = &[
         accent: "yellow",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "Small tool that combines mdBooks from multiple repositories into one site, shipped through automated releases." },
+            Bullet { lead: "", rest: "I built a tool that brings documentation from several repositories into a single mdBook site, so readers can browse it all in one place." },
         ],
     },
     Entry {
@@ -262,8 +249,7 @@ pub const PROJECTS: &[Entry] = &[
         accent: "teal",
         demo: "",
         bullets: &[
-            Bullet { lead: "", rest: "CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system." },
-            Bullet { lead: "", rest: "Manages Lua plugins by reading and modifying the jjui config file; installable via cargo." },
+            Bullet { lead: "", rest: "I wrote a Rust command-line tool to install and manage Lua plugins for jjui, a terminal interface for Jujutsu. It updates the configuration file for me." },
         ],
     },
 ];

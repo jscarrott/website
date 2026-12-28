@@ -6,4 +6,4 @@ date: "2016"
 emoji: "🔧"
 accent: blue
 ---
-- Five-day course on C++ for micro-controllers: its pitfalls and advanced features.
+- Five-day course on C++ for microcontrollers, covering advanced features and common pitfalls.

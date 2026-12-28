@@ -7,6 +7,9 @@ emoji: "⛵"
 accent: orange
 demo: sail
 ---
-- Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data.
-- Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32).
-- Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands.
+- **How do you test an autonomous sailboat without putting it in the water?** I built a simulator to see how the boat follows a route on a nautical chart before I try it on the water.
+- **From the laptop to the boat** I ported a six-degree-of-freedom sailing model to Rust. I wrote the heading and sail trim controller as a no_std Rust crate. It runs on both my laptop and an nRF52840 microcontroller.
+- **Testing the real controller** The simulator sends sensor readings over USB. The board runs the autopilot and sends rudder and sail commands back. I can test the hardware while the boat stays on my desk.
+
+## CV
+- Ported a six-degree-of-freedom sailboat model to Rust. Shared a no_std controller between the simulator and nRF52840 firmware, with USB hardware-in-the-loop testing using Embassy.
