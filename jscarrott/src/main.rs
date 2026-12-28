@@ -1270,28 +1270,15 @@ fn toy_panel(f: &mut Frame<'_>, area: Rect, app: &App, regions: &Regions, toys: 
     regions.borrow_mut().push((inner, ClickAction::Toy(toy)));
 }
 
-/// Split a list or highlights view into the content plus the section's toy
-/// panel: side by side when there's room, otherwise the toy below.
-fn with_side_panel(content: Rect) -> (Rect, Rect) {
-    let [main, side] = if content.width >= 100 {
-        Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
-            .spacing(1)
-            .areas(content)
-    } else {
-        Layout::vertical([Constraint::Fill(1), Constraint::Length(14)]).areas(content)
-    };
-    (main, side)
-}
-
 /// Split a reading view's body into text plus a toy column, when the screen
 /// is wide enough to spare one.
 fn with_toy_column(body: Rect) -> (Rect, Option<Rect>) {
-    if body.width >= 110 {
+    if body.width >= 100 {
         let [text, toy] = Layout::horizontal([Constraint::Fill(1), Constraint::Length(44)])
             .spacing(2)
             .areas(body);
         (text, Some(toy))
-    } else if body.height >= 34 {
+    } else if body.height >= 36 {
         // Phones: the toy goes under the text instead.
         let [text, toy] = Layout::vertical([Constraint::Fill(1), Constraint::Length(14)])
             .spacing(1)
@@ -1305,6 +1292,7 @@ fn with_toy_column(body: Rect) -> (Rect, Option<Rect>) {
 fn title_bar(f: &mut Frame<'_>, area: Rect, title: &str) {
     panel(f, area);
     let widget = Paragraph::new(title)
+        .wrap(Wrap { trim: true })
         .style(Style::default().fg(FROST).add_modifier(Modifier::BOLD))
         .alignment(Alignment::Center)
         .block(
@@ -1514,33 +1502,26 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
     );
 }
 
-/// Records one clickable row per item and returns the block's inner rect.
-fn list_block<'a>(
+/// ListState scrolls by item, but pointer events arrive in terminal rows.
+fn register_rows(
     regions: &Regions,
-    area: Rect,
-    title: &'a str,
-    count: usize,
-    action: impl Fn(usize) -> ClickAction,
-) -> (Block<'a>, Rect) {
-    let block = Block::default()
-        .borders(Borders::ALL)
-        .border_style(Style::default().fg(TEAL))
-        .title(format!(" {title} "))
-        .title_style(Style::default().fg(TEAL));
-    let inner = block.inner(area);
+    inner: Rect,
+    offset: usize,
+    heights: &[u16],
+    action: fn(usize) -> ClickAction,
+) {
+    let mut y = inner.y;
     let mut regs = regions.borrow_mut();
-    for i in 0..count {
-        if (i as u16) < inner.height {
-            regs.push((
-                Rect::new(inner.x, inner.y + i as u16, inner.width, 1),
-                action(i),
-            ));
+    for (i, &height) in heights.iter().enumerate().skip(offset) {
+        if y >= inner.bottom() {
+            break;
         }
+        let visible = height.min(inner.bottom() - y);
+        regs.push((Rect::new(inner.x, y, inner.width, visible), action(i)));
+        y += visible;
     }
-    (block, inner)
 }
 
-/// Level 1: list of roles in a section, with date column.
 fn render_list(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys::Toys) {
     let entries = section_entries(app.screen).unwrap_or(&[]);
     let [title_area, body_area, footer_area] = content_layout(f.area());
@@ -1550,45 +1531,53 @@ fn render_list(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys:
         horizontal: 2,
         vertical: 1,
     });
-    let (list_area, toy_area) = with_side_panel(content);
-    toy_panel(f, toy_area, app, regions, toys);
+    let (list_area, toy_area) = with_toy_column(content);
+    if let Some(toy) = toy_area {
+        toy_panel(f, toy, app, regions, toys);
+    }
 
-    // Row width available inside the borders, after the "▶ " marker.
-    let row_width = usize::from(list_area.width.saturating_sub(4));
+    panel(f, list_area);
+    let title = match app.screen {
+        Screen::Projects => " Select a project ",
+        Screen::Education => " Select a course ",
+        _ => " Select a role ",
+    };
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(TEAL))
+        .title(title);
+    let inner = block.inner(list_area);
+    // Reserve two columns for the selection marker and one for the right edge.
+    let width = inner.width.saturating_sub(3).max(1);
+    let mut heights = Vec::new();
     let items: Vec<ListItem> = entries
         .iter()
         .map(|e| {
-            let accent = accent_color(e.accent);
-            let mut line = Line::from(vec![
-                Span::raw(format!("{} ", e.emoji)),
-                Span::styled(
-                    e.title,
-                    Style::default().fg(accent).add_modifier(Modifier::BOLD),
-                ),
-                Span::styled(format!("  ·  {}", e.org), Style::default().fg(NORD4)),
-            ]);
-            // Drop the date rather than cut it off when the toy panel leaves
-            // the list narrow; it's shown again on the entry's own screen.
-            let date = Span::styled(format!("   {}", e.date), Style::default().fg(SECONDARY));
-            if line.width() + date.width() <= row_width {
-                line.push_span(date);
+            let heading = Style::default().fg(accent_color(e.accent)).bold();
+            let mut lines: Vec<Line> = wrap_text(e.org, width)
+                .into_iter()
+                .map(|name| Line::styled(name, heading))
+                .collect();
+            let mut info = wrap_text(e.title, width);
+            let last = info.last_mut().expect("wrap_text always returns a line");
+            let space = usize::from(width).saturating_sub(last.width() + e.date.width());
+            if space >= 2 {
+                last.push_str(&" ".repeat(space));
+                last.push_str(e.date);
+            } else {
+                info.extend(wrap_text(e.date, width));
             }
-            ListItem::new(line)
+            lines.extend(
+                info.into_iter()
+                    .map(|line| Line::styled(line, Style::default().fg(SECONDARY))),
+            );
+            if inner.height as usize >= entries.len() * 3 {
+                lines.push(Line::default());
+            }
+            heights.push(lines.len() as u16);
+            ListItem::new(lines)
         })
         .collect();
-
-    panel(f, list_area);
-    let (block, _) = list_block(
-        regions,
-        list_area,
-        match app.screen {
-            Screen::Projects => "Select a project",
-            Screen::Education => "Select a course",
-            _ => "Select a role",
-        },
-        entries.len(),
-        ClickAction::OpenEntry,
-    );
 
     let mut state = ListState::default();
     state.select(Some(
@@ -1599,11 +1588,18 @@ fn render_list(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toys:
         .highlight_style(Style::default().fg(NORD0).bg(FROST))
         .highlight_symbol("▶ ");
     f.render_stateful_widget(list, list_area, &mut state);
+    register_rows(
+        regions,
+        inner,
+        state.offset(),
+        &heights,
+        ClickAction::OpenEntry,
+    );
 
     let hint = if app.screen == Screen::Projects {
         "↑↓ Select • Enter/→ Open • D Take the helm • Esc Back"
     } else {
-        "↑↓ Select • Enter/→ Open role • Esc Back"
+        "↑↓ Select • Enter/→ Open • Esc Back"
     };
     footer(f, footer_area, hint, &NAV_BUTTONS, regions);
 }
@@ -1616,18 +1612,16 @@ fn render_detail(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toy
     };
     let accent = accent_color(entry.accent);
     let [title_area, body_area, footer_area] = content_layout(f.area());
-    title_bar(
-        f,
-        title_area,
-        &format!("{} {} · {}", entry.emoji, entry.title, entry.org),
-    );
+    title_bar(f, title_area, &format!("{} · {}", entry.org, entry.title));
 
     let content = body_area.inner(Margin {
         horizontal: 2,
         vertical: 1,
     });
-    let (list_area, toy_area) = with_side_panel(content);
-    toy_panel(f, toy_area, app, regions, toys);
+    let (list_area, toy_area) = with_toy_column(content);
+    if let Some(toy) = toy_area {
+        toy_panel(f, toy, app, regions, toys);
+    }
     panel(f, list_area);
 
     let block = Block::default()
@@ -1639,7 +1633,7 @@ fn render_detail(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toy
 
     // Each item is multi-line, so reserve the highlight-symbol width and wrap.
     const SYMBOL_W: u16 = 2; // "▌ "
-    let text_w = inner.width.saturating_sub(SYMBOL_W).max(1);
+    let text_w = inner.width.saturating_sub(SYMBOL_W + 1).max(1);
 
     let mut heights: Vec<u16> = Vec::with_capacity(entry.bullets.len());
     let items: Vec<ListItem> = entry
@@ -1648,10 +1642,9 @@ fn render_detail(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toy
         .map(|b| {
             let mut lines: Vec<Line> = Vec::new();
             if !b.lead.is_empty() {
-                lines.push(
-                    Line::from(b.lead)
-                        .style(Style::default().fg(accent).add_modifier(Modifier::BOLD)),
-                );
+                for line in wrap_text(b.lead, text_w) {
+                    lines.push(Line::styled(line, Style::default().fg(accent).bold()));
+                }
             }
             for wl in wrap_text(b.rest, text_w) {
                 lines.push(Line::from(wl).style(Style::default().fg(NORD6)));
@@ -1669,33 +1662,22 @@ fn render_detail(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut toy
     ));
     let list = List::new(items)
         .block(block)
-        .highlight_style(Style::default().fg(accent).add_modifier(Modifier::BOLD))
+        .highlight_style(Style::default().bg(BUTTON))
         .highlight_symbol("▌ ");
     f.render_stateful_widget(list, list_area, &mut state);
 
-    // Map each visible item to a click region using the post-render scroll
-    // offset, so clicks land on the right highlight even when the list scrolls.
-    let bottom = inner.y + inner.height;
-    let mut y = inner.y;
-    let mut regs = regions.borrow_mut();
-    for i in state.offset()..entry.bullets.len() {
-        if y >= bottom {
-            break;
-        }
-        let h = heights[i].min(bottom - y);
-        regs.push((
-            Rect::new(inner.x, y, inner.width, h),
-            ClickAction::OpenBullet(i),
-        ));
-        y += heights[i];
-    }
-    // Release before the footer, which registers its buttons in `regions` too.
-    drop(regs);
+    register_rows(
+        regions,
+        inner,
+        state.offset(),
+        &heights,
+        ClickAction::OpenBullet,
+    );
 
     let hint = if app.screen == Screen::Projects {
         "↑↓ Select • Enter/→ Read full • D Take the helm • ← Back"
     } else {
-        "↑↓ Select • Enter/→ Read full • ← Back to roles"
+        "↑↓ Select • Enter/→ Read full • ← Back"
     };
     footer(f, footer_area, hint, &NAV_BUTTONS, regions);
 }
@@ -1768,40 +1750,18 @@ fn render_focus(f: &mut Frame<'_>, app: &App, regions: &Regions, scroll_max: &Ce
     };
     let accent = accent_color(entry.accent);
 
-    let layout = Layout::default()
-        .direction(Direction::Vertical)
-        .constraints([
-            Constraint::Length(2),
-            Constraint::Min(5),
-            Constraint::Length(2),
-        ])
-        .split(f.area());
-
-    // Slim breadcrumb: which role this highlight belongs to.
-    let crumb = Paragraph::new(format!(
-        "{} {}  ·  {}  ·  {}",
-        entry.emoji, entry.title, entry.org, entry.date
-    ))
-    .style(Style::default().fg(NORD4))
-    .alignment(Alignment::Center)
-    .block(
-        Block::default()
-            .borders(Borders::BOTTOM)
-            .border_style(Style::default().fg(accent)),
-    );
-    panel(f, layout[0]);
-    f.render_widget(crumb, layout[0]);
+    let layout = content_layout(f.area());
+    title_bar(f, layout[0], &format!("{} · {}", entry.org, entry.date));
 
     // Expanded body: a wide centred column with the lead as a heading and the
     // detail broken into spaced-out sentences.
-    let mut lines: Vec<Line> = vec![Line::from(""), Line::from("")];
+    let mut lines: Vec<Line> = vec![Line::from("")];
     if !bullet.lead.is_empty() {
         lines.push(
             Line::from(bullet.lead)
                 .style(Style::default().fg(accent).add_modifier(Modifier::BOLD))
                 .centered(),
         );
-        lines.push(Line::from(""));
         lines.push(Line::from(""));
     }
     for sentence in split_sentences(bullet.rest) {
@@ -1811,7 +1771,7 @@ fn render_focus(f: &mut Frame<'_>, app: &App, regions: &Regions, scroll_max: &Ce
 
     render_scrollable(
         f,
-        centered_column(layout[1], 100, 2, 1),
+        centered_column(layout[1], 76, 2, 1),
         lines,
         app.scroll,
         scroll_max,
@@ -1837,7 +1797,7 @@ fn render_about(
     title_bar(f, title_area, app.screen.heading());
 
     let (text_area, toy_area) = with_toy_column(body_area.inner(Margin {
-        horizontal: 4,
+        horizontal: 2,
         vertical: 1,
     }));
     if let Some(toy) = toy_area {
@@ -1886,13 +1846,13 @@ fn render_skills(
     title_bar(f, title_area, app.screen.heading());
 
     let palette = ["yellow", "green", "purple", "blue", "teal", "red", "orange"];
-    let mut lines: Vec<Line> = vec![Line::from("")];
+    let mut lines: Vec<Line> = Vec::new();
     for (i, cat) in gc::SKILLS.iter().enumerate() {
         let accent = accent_color(palette[i % palette.len()]);
         lines.push(
             Line::from(cat.name).style(Style::default().fg(accent).add_modifier(Modifier::BOLD)),
         );
-        lines.push(Line::from(format!("   {}", cat.items)).style(Style::default().fg(NORD6)));
+        lines.push(Line::from(cat.items).style(Style::default().fg(NORD6)));
         lines.push(Line::from(""));
     }
 
@@ -1920,6 +1880,66 @@ mod tests {
     use ratzilla::ratatui::backend::TestBackend;
 
     #[test]
+    fn experience_preserves_employer_and_dates() {
+        for (width, height) in [(118, 40), (46, 44), (36, 24)] {
+            let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
+            let mut app = App::new();
+            app.goto_section(Screen::Experience);
+            let regions = Regions::default();
+            let mut toys = toys::Toys::new();
+            terminal
+                .draw(|f| render_list(f, &app, &regions, &mut toys))
+                .unwrap();
+            let buffer = terminal.backend().buffer();
+            let rows: Vec<String> = buffer
+                .content
+                .chunks(width as usize)
+                .map(|row| row.iter().map(|cell| cell.symbol()).collect())
+                .collect();
+            let regions = regions.borrow();
+            let (rect, _) = regions
+                .iter()
+                .find(|(_, action)| matches!(action, ClickAction::OpenEntry(0)))
+                .unwrap();
+            let lines = &rows[rect.y as usize..rect.bottom() as usize];
+            assert!(lines[0].contains("RazorSecure"));
+            assert!(
+                lines
+                    .iter()
+                    .any(|line| line.contains("December 2019 – Present"))
+            );
+        }
+    }
+
+    #[test]
+    fn scrolled_project_rows_open_the_visible_entry() {
+        let mut terminal = Terminal::new(TestBackend::new(40, 18)).unwrap();
+        let mut app = App::new();
+        app.goto_section(Screen::Projects);
+        let last = app.entries_len() - 1;
+        app.selected_entry = last;
+        let regions = Regions::default();
+        let mut toys = toys::Toys::new();
+        terminal
+            .draw(|f| render_list(f, &app, &regions, &mut toys))
+            .unwrap();
+        let regions = regions.borrow();
+        assert!(
+            !regions
+                .iter()
+                .any(|(_, a)| matches!(a, ClickAction::OpenEntry(0)))
+        );
+        let (rect, action) = regions
+            .iter()
+            .find(|(_, a)| matches!(a, ClickAction::OpenEntry(i) if *i == last))
+            .unwrap();
+        assert!(rect.height >= 2);
+        assert!(rect.bottom() <= 16);
+        app.activate(*action);
+        assert!(app.level == Level::Detail && app.selected_entry == last);
+    }
+
+    #[test]
     fn welcome_chart_fits_available_space_and_opens_the_sailboat() {
         for (width, height, show_chart) in [(118, 40, true), (46, 44, true), (46, 24, false)] {
             let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
@@ -1930,7 +1950,9 @@ mod tests {
                 .draw(|f| render_welcome(f, &app, &regions, &mut toys))
                 .unwrap();
             let regions = regions.borrow();
-            let chart = regions.iter().find(|(_, a)| matches!(a, ClickAction::OpenDemo));
+            let chart = regions
+                .iter()
+                .find(|(_, a)| matches!(a, ClickAction::OpenDemo));
             assert_eq!(chart.is_some(), show_chart);
             if let Some((rect, action)) = chart {
                 assert!(rect.bottom() <= height - 3);
