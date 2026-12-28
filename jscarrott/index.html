@@ -22,7 +22,14 @@ html[data-view="terminal"] #cv { display: none; }
 html[data-view="terminal"] body { height: 100dvh; overflow: hidden; }
 /* the terminal fills the viewport; the WebGL2 backend re-measures the canvas each
    frame, so resizing the window reflows the grid */
-#terminal-root { width: 100vw; height: 100dvh; }
+#terminal-root {
+  width: 100vw; height: 100dvh;
+  /* Ratzilla measures integer clientWidth/clientHeight before applying the
+     device pixel ratio. Match those bounds so fractional phone viewports
+     don't stretch the finished glyphs by a pixel. */
+  width: round(down, 100vw, 1px);
+  height: round(down, 100dvh, 1px);
+}
 #terminal-root canvas {
   display: block; width: 100%; height: 100%; outline: none;
   /* the terminal handles swipes and taps itself: no browser scroll/zoom, no
