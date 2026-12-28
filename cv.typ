@@ -56,7 +56,7 @@
   #text(size: 26pt)[John #text(fill: accent, weight: "bold")[Scarrott]]
   #linebreak()
   #v(1pt)
-  #text(size: 11pt, fill: muted, "Platform Lead · Rust & Systems Engineer")
+  #text(size: 11pt, fill: muted, "Platform Lead · Rust & Embedded Systems Engineer")
   #v(2pt)
   #text(size: 9pt)[#show link: set text(fill: accent)
     #((link("mailto:john@scarrotts.uk", "john@scarrotts.uk"), "+44 7733 298950", link("https://www.jscarrott.com", "www.jscarrott.com"), link("https://github.com/jscarrott", "github.com/jscarrott"), "Barnstaple, Devon, UK",)).join("  |  ")]
@@ -64,7 +64,7 @@
 #v(4pt)
 
 #section("Profile")
-#"Platform lead and Rust engineer with over a decade of experience, from DO-178 safety-critical avionics to high-performance network security and cloud-native platforms. At RazorSecure I set technical direction across our on-train, frontend and backend platforms and led the migration of our on-train intrusion-detection agent, now on 1,000+ trains, from Python to Rust."
+#"I build software from microcontrollers to cloud platforms, with over a decade in safety-critical avionics, network security and infrastructure. At RazorSecure I set technical direction across our on-train, frontend and backend platforms and led the migration of our on-train intrusion-detection agent, now on 1,000+ trains, from Python to Rust."
 
 #section("Experience")
 #entry("Senior Rust Software Engineer & Platform Lead", "RazorSecure", "Remote", "December 2019 – Present", list(
@@ -73,7 +73,7 @@
   item("High-performance detection core:", "Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway."),
   item("Cloud portability, on-prem and release engineering:", "Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux)."),
   item("Data-store performance and observability:", "Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing."),
-  item("Test-evidence platform:", "Designed and built, from scratch, the platform the company now uses for all of its manual test execution and evidence capture: a Rust (Loco) API and React/TypeScript app with a versioned test library, immutable test-plan snapshots, requirements traceability, role-based sign-off with SSO, an MCP server for AI agents and PDF test reports."),
+  item("Test-evidence platform:", "Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record."),
   item("Engineering and test tooling:", "Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI."),
 ))
 
@@ -102,32 +102,26 @@
   ("Previously (not current)", "C#/WPF, F#, Java, PowerShell, SQL Server, NUnit, GoogleTest/GoogleMock, TeamCity, vSphere, packer/vagrant"),
 )
 
-#section("Projects")
+#section("Selected Projects")
 #entry("Author", "STDA Sailboat Simulator", "GitHub", "2023 – Present", list(
-  item("", "Building a physics-based simulator to design, develop and test an autonomous sailboat before deploying to real hardware."),
-  item("", "Ported the 6-degree-of-freedom (6-DOF) dynamics core to Rust from a published autonomous-sailing model (Sailing Team Darmstadt, IRSC 2018), and extended it with route-following, real nautical-chart navigation and a speed-polar calibration instrument."),
-  item("", "Rust and Python, working toward calibrating the model against real-world data for a hardware retrofit and autonomous-control trials."),
+  item("", "Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data."),
+  item("", "Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32)."),
+  item("", "Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands."),
+))
+
+#entry("Author", "Interactive Terminal Portfolio", "GitHub", "2026", list(
+  item("", "Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo."),
+  item("", "Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst."),
 ))
 
 #entry("Author", "Homebox Home Assistant Add-on", "GitHub", "2025 – Present", list(
   item("", "Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor."),
   item("", "My most-starred public project, used by the wider Home Assistant community."),
-  item("", "Maintained add-on repository with a containerised build and release flow."),
+  item("", "Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements."),
 ))
 
-#entry("Author", "mdBook combiner", "GitHub", "2023 – Present", list(
-  item("", "Small tool that combines mdBooks from multiple repositories into one site, shipped through automated releases."),
-))
-
-#entry("Author", "jjui-pm", "GitHub", "2026 – Present", list(
-  item("", "CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system."),
-  item("", "Manages Lua plugins by reading and modifying the jjui config file; installable via cargo."),
-  item("", "Reflects deep day-to-day use of Jujutsu and the Rust terminal-UI ecosystem."),
-))
-
-#entry("Contributor", "Rust nRF52 HAL", "GitHub", "2018 – Present", list(
-  item("", "Experienced developing at the cutting edge, implementing Rust only hardware abstraction on a micro-controller."),
-  item("", "Being the first to run Rust on the nRF52840 chip proved a real problem solving challenge."),
+#entry("Author", "Hyperlocal", "GitHub", "2026", list(
+  item("", "Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group."),
 ))
 
 #section("Education & Training")

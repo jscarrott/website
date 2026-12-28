@@ -37,7 +37,7 @@ pub struct SkillCategory {
 
 pub const PROFILE: Profile = Profile {
     name: "John Scarrott",
-    position: "Platform Lead • Rust & Systems Engineer",
+    position: "Platform Lead • Rust & Embedded Systems Engineer",
     email: "john@scarrotts.uk",
     phone: "+44 7733 298950",
     homepage: "www.jscarrott.com",
@@ -46,6 +46,8 @@ pub const PROFILE: Profile = Profile {
 };
 
 pub const ABOUT: &[&str] = &[
+    "I build software from microcontrollers to cloud platforms, with a focus on performance, reliability and safety-critical systems.",
+    "",
     "I'm a software engineer and platform lead at RazorSecure, where we build intrusion",
     "detection for the rail industry — on-train agents reporting back to a wayside and",
     "cloud platform. I set the technical direction across our platforms, led the",
@@ -101,7 +103,7 @@ pub const EXPERIENCE: &[Entry] = &[
             Bullet { lead: "High-performance detection core:", rest: "Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway." },
             Bullet { lead: "Cloud portability, on-prem and release engineering:", rest: "Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux)." },
             Bullet { lead: "Data-store performance and observability:", rest: "Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing." },
-            Bullet { lead: "Test-evidence platform:", rest: "Designed and built, from scratch, the platform the company now uses for all of its manual test execution and evidence capture: a Rust (Loco) API and React/TypeScript app with a versioned test library, immutable test-plan snapshots, requirements traceability, role-based sign-off with SSO, an MCP server for AI agents and PDF test reports." },
+            Bullet { lead: "Test-evidence platform:", rest: "Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record." },
             Bullet { lead: "Engineering and test tooling:", rest: "Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI." },
         ],
     },
@@ -177,9 +179,23 @@ pub const PROJECTS: &[Entry] = &[
         accent: "orange",
         demo: "sail",
         bullets: &[
-            Bullet { lead: "", rest: "Building a physics-based simulator to design, develop and test an autonomous sailboat before deploying to real hardware." },
-            Bullet { lead: "", rest: "Ported the 6-degree-of-freedom (6-DOF) dynamics core to Rust from a published autonomous-sailing model (Sailing Team Darmstadt, IRSC 2018), and extended it with route-following, real nautical-chart navigation and a speed-polar calibration instrument." },
-            Bullet { lead: "", rest: "Rust and Python, working toward calibrating the model against real-world data for a hardware retrofit and autonomous-control trials." },
+            Bullet { lead: "", rest: "Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data." },
+            Bullet { lead: "", rest: "Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32)." },
+            Bullet { lead: "", rest: "Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands." },
+        ],
+    },
+    Entry {
+        slug: "website",
+        title: "Author",
+        org: "Interactive Terminal Portfolio",
+        location: "GitHub",
+        date: "2026",
+        emoji: "💻",
+        accent: "teal",
+        demo: "",
+        bullets: &[
+            Bullet { lead: "", rest: "Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo." },
+            Bullet { lead: "", rest: "Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst." },
         ],
     },
     Entry {
@@ -194,7 +210,33 @@ pub const PROJECTS: &[Entry] = &[
         bullets: &[
             Bullet { lead: "", rest: "Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor." },
             Bullet { lead: "", rest: "My most-starred public project, used by the wider Home Assistant community." },
-            Bullet { lead: "", rest: "Maintained add-on repository with a containerised build and release flow." },
+            Bullet { lead: "", rest: "Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements." },
+        ],
+    },
+    Entry {
+        slug: "hyperlocal",
+        title: "Author",
+        org: "Hyperlocal",
+        location: "GitHub",
+        date: "2026",
+        emoji: "📍",
+        accent: "purple",
+        demo: "",
+        bullets: &[
+            Bullet { lead: "", rest: "Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group." },
+        ],
+    },
+    Entry {
+        slug: "nrf52-hal",
+        title: "Contributor",
+        org: "Rust nRF52 HAL",
+        location: "GitHub",
+        date: "2018 – Present",
+        emoji: "🔧",
+        accent: "green",
+        demo: "",
+        bullets: &[
+            Bullet { lead: "", rest: "Contributed to the Rust hardware abstraction layer for Nordic microcontrollers and brought up Rust on the nRF52840." },
         ],
     },
     Entry {
@@ -222,21 +264,6 @@ pub const PROJECTS: &[Entry] = &[
         bullets: &[
             Bullet { lead: "", rest: "CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system." },
             Bullet { lead: "", rest: "Manages Lua plugins by reading and modifying the jjui config file; installable via cargo." },
-            Bullet { lead: "", rest: "Reflects deep day-to-day use of Jujutsu and the Rust terminal-UI ecosystem." },
-        ],
-    },
-    Entry {
-        slug: "nrf52-hal",
-        title: "Contributor",
-        org: "Rust nRF52 HAL",
-        location: "GitHub",
-        date: "2018 – Present",
-        emoji: "🔧",
-        accent: "green",
-        demo: "",
-        bullets: &[
-            Bullet { lead: "", rest: "Experienced developing at the cutting edge, implementing Rust only hardware abstraction on a micro-controller." },
-            Bullet { lead: "", rest: "Being the first to run Rust on the nRF52840 chip proved a real problem solving challenge." },
         ],
     },
 ];

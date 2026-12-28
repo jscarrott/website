@@ -1339,9 +1339,16 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions) {
     let mut header_lines = vec![
         Line::from(""),
         Line::from(PROFILE.name).style(Style::default().fg(FROST).add_modifier(Modifier::BOLD)),
-        Line::from(PROFILE.position).style(Style::default().fg(Color::Rgb(235, 203, 139))),
-        Line::from(""),
     ];
+    let role_style = Style::default().fg(Color::Rgb(235, 203, 139));
+    if usize::from(area.width.saturating_sub(4)) < PROFILE.position.chars().count() {
+        for part in PROFILE.position.split(" • ") {
+            header_lines.push(Line::from(part).style(role_style));
+        }
+    } else {
+        header_lines.push(Line::from(PROFILE.position).style(role_style));
+    }
+    header_lines.push(Line::from(""));
     // Full https:// URLs so the WebGL2 backend makes them clickable.
     let homepage = link(format!("https://{}", PROFILE.homepage));
     let github = link(format!("https://{}", PROFILE.github));
