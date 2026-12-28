@@ -2,23 +2,30 @@
 // Regenerate with: cargo run --manifest-path tools/cvgen/Cargo.toml
 // Compile with:    typst compile cv.typ
 #set document(title: "John Scarrott — Curriculum Vitae", author: "John Scarrott")
-#set page(paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
+#let dark = sys.inputs.at("theme", default: "light") == "dark"
+#let paper = if dark { rgb("#2E3440") } else { white }
+#let ink = if dark { rgb("#ECEFF4") } else { rgb("#2E3440") }
+#let muted = if dark { rgb("#D8DEE9") } else { rgb("#4C566A") }
+#let accent = if dark { rgb("#88C0D0") } else { rgb("#5E81AC") }
+#let frost = if dark { rgb("#8FBCBB") } else { rgb("#40658C") }
+#let divider = if dark { rgb("#4C566A") } else { rgb("#D8DEE9") }
+#let employer = if dark { ink } else { rgb("#3B4252") }
+#set page(fill: paper, paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
 // Left-aligned and unhyphenated: easier to scan than justified text, and no
 // tool names split across lines.
-#set text(font: "Liberation Sans", size: 9.8pt, fill: rgb("#2b2b2b"), hyphenate: false)
-#set par(justify: false, leading: 0.6em)
-#set list(spacing: 0.55em)
+#set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
+#set par(justify: false, leading: 0.72em)
+#set list(tight: false, spacing: 0.55em)
 
-#let accent = rgb("#27ae60")
-#let muted = rgb("#4f4f4f")
 
 // Headings are sticky so they never end up alone at the bottom of a page.
 #let section(title) = {
   v(3pt)
   block(sticky: true, below: 6pt, {
-    text(size: 13pt, weight: "bold", fill: accent, smallcaps(title))
-    v(1pt)
-    line(length: 100%, stroke: 0.6pt + accent)
+    text(size: 13pt, weight: "bold", fill: frost, title)
+    v(-4pt)
+    line(length: 100%, stroke: 0.7pt + divider)
+    v(5pt)
   })
 }
 
@@ -26,7 +33,7 @@
 #let skills(..rows) = block(breakable: false, grid(
   columns: (33%, 1fr),
   column-gutter: 10pt,
-  row-gutter: 8pt,
+  row-gutter: 12pt,
   ..rows.pos().map(((name, items)) => (text(weight: "bold", name), text(fill: muted, items))).flatten(),
 ))
 
@@ -35,20 +42,30 @@
   if lead == "" { text(fill: muted, rest) } else { strong(lead) + " — " + text(fill: muted, rest) }
 }
 
-// Title and organisation on the left, location and dates on the right, all
-// on one line; the title stays with the first bullet across page breaks.
+#let project(name, url, date, body) = block(breakable: false, above: 10pt, {
+  grid(columns: (1fr, auto),
+    link(url, text(fill: frost, weight: "bold", name)),
+    text(fill: muted, date),
+  )
+  v(4pt)
+  body
+  v(6pt)
+})
+
+// Give the employer and the role separate rows so neither competes with dates.
 #let entry(title, org, location, date, body) = {
   block(below: 7pt, {
-    block(sticky: true, below: 0.6em, grid(
+    block(sticky: true, grid(
       columns: (1fr, auto),
-      text(weight: "bold", title) + text(", " + org),
-      {
-        if location != "" { text(fill: muted, style: "italic", location + "  ·  ") }
-        text(fill: muted, date)
-      },
+      column-gutter: 9pt,
+      row-gutter: 3pt,
+      text(weight: "bold", fill: employer, org), align(right, text(fill: muted, date)),
+      text(weight: "medium", title), align(right, text(fill: muted, style: "italic", location)),
     ))
-    show list.item: it => block(breakable: false, it)
+    v(5pt)
+    show list.item: it => block(breakable: false, below: 5pt, it)
     body
+    v(7pt)
   })
 }
 
@@ -58,62 +75,61 @@
   #v(1pt)
   #text(size: 11pt, fill: muted, "Platform Lead · Rust & Systems Engineer")
   #v(2pt)
-  #text(size: 9pt)[#show link: set text(fill: accent)
+  #text(size: 9pt)[#show link: set text(fill: frost)
     #((link("mailto:john@scarrotts.uk", "john@scarrotts.uk"), "+44 7733 298950", link("https://www.jscarrott.com", "www.jscarrott.com"), link("https://github.com/jscarrott", "github.com/jscarrott"), "Barnstaple, Devon, UK",)).join("  |  ")]
 ]
 #v(4pt)
 
 #section("Profile")
-#"Platform lead and Rust engineer with over a decade in safety-critical avionics, embedded systems and railway security. Led the move to Rust for an intrusion detection agent now running on more than 1,000 trains."
+#"Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I guide architectural decisions across on-train software and cloud services. My work focuses on high-performance networking, fault isolation and modernising live systems."
 
 #section("Experience")
 #entry("Senior Rust Software Engineer & Platform Lead", "RazorSecure", "Remote", "December 2019 – Present", list(
-  item("Platform leadership", "Lead architecture across the on-train agent, web application and backend services. Designed offline deployment and configuration management for isolated networks."),
-  item("Rust migration", "Led the incremental rewrite of the intrusion detection agent from Python to Rust, now running on over 1,000 trains. Built a Tokio supervisor that restarts individual monitors after a failure."),
-  item("Network performance", "Built a zero-copy Rust packet inspection library using eBPF and XDP. Sustained over one million packets per second with sub-microsecond latency. Developed an L2–L7 firewall for an embedded rail gateway."),
-  item("Deployment", "Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions."),
-  item("Data processing", "Eliminated out-of-memory failures in PostgreSQL alert batches through functional indexes, partition pruning and bulk inserts."),
-  item("Test infrastructure", "Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated tests using a real MQTT broker."),
+  item("Technical leadership", "Own the technical roadmap for the on-train detection agent. Coordinate architecture across embedded software, backend services and the web application, including support for offline updates."),
+  item("Rust migration", "Led the incremental migration of a production railway intrusion detection agent from Python to Rust, keeping the system operational throughout the transition."),
+  item("Fault isolation", "Designed a recovery mechanism that restarts failed monitors independently so the rest of the agent continues processing traffic."),
+  item("Packet inspection", "Designed and built high-performance packet inspection software in Rust for resource-constrained railway equipment. Developed a firewall for an embedded rail security gateway."),
+  item("Release engineering", "Standardised deployment across cloud, on-site and air-gapped environments. Automated the release process for distributed services."),
+  item("Database performance", "Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing."),
+  item("Test infrastructure", "Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated integration tests using MQTT."),
 ))
 
 #entry("Software Engineer", "Helitune/Beran Instruments", "Torrington, North Devon", "June 2015 – December 2019", list(
   item("", "Developed portable and permanently installed helicopter rotor tracking and balancing systems to DO-178 Levels C and D."),
   item("", "Introduced Rust for embedded signal processing and logging on a condition monitoring system for NASA Ames Research Center."),
-  item("", "Designed a modular C++ signal processing platform shared across products. Built automated test software that saved hundreds of hours and caught faults before release."),
-  item("", "Maintained C# and WPF applications exceeding 100,000 lines. Led the migration from TFS to Git and introduced code review and TeamCity CI."),
+  item("", "Designed a modular C++ signal processing platform shared across products. Developed automated verification tools that reduced manual testing and caught faults before release."),
+  item("", "Maintained large C# and WPF applications. Led the migration from TFS to Git, trained engineers and introduced code review and TeamCity CI."),
 ))
 
-#section("Skills")
+#pagebreak()
+#grid(columns: (1fr, auto),
+  text(size: 10pt, weight: "bold", fill: employer, "John Scarrott"),
+  text(font: "Liberation Mono", size: 9pt, fill: muted, "CV  /  02"),
+)
+#section("Technical Skills")
 #skills(
-  ("Systems Programming", "Rust (Tokio async, FFI elimination, multi-call binaries, eBPF/XDP), C++, C"),
-  ("Rust Applications & UI", "Loco, GPUI desktop apps, ratatui TUIs, WebAssembly (ratzilla)"),
-  ("Backend & APIs", "Python (FastAPI, Pydantic v2, Celery, uv), MCP servers, OAuth 2.0/PKCE & SSO"),
-  ("Frontend", "TypeScript, React (Mantine, TanStack Query, React Router), Vite, Playwright"),
-  ("Databases", "PostgreSQL (advanced indexing & partition tuning), MySQL, SQLite, QuestDB, Elasticsearch, Redis, RabbitMQ"),
-  ("Containerisation & Orchestration", "Docker, Podman, Kubernetes, Helm, GKE, AKS, Talos Linux, Rook-Ceph, MetalLB"),
-  ("Infrastructure & Release Engineering", "Terraform/Terragrunt, Skaffold, Pants, Replicated, Harbor, GitHub Actions, ArgoCD, FluxCD, SOPS, bors-ng merge queues, SonarCloud"),
-  ("Observability", "Grafana, Datadog APM, statsd"),
-  ("Domain & Protocols", "Rail network protocols, ELR/miles-and-chains, DPI/Suricata, SNMP, MQTT, ARP, GPS/NMEA/gpsd"),
-  ("Engineering Practice", "Strangler-fig migration, TDD & BDD (Pytest, cargo test), Conventional Commits & release automation, ADRs, C4/D2 architecture modelling, secure-by-design"),
-  ("Leadership", "Cross-platform roadmapping, technical-direction setting, migration & rollback planning, effort estimation"),
-  ("Project Organisation", "GitHub Issues & Epics, JIRA, Confluence, Agile/SCRUM"),
-  ("Previously (not current)", "C#/WPF, F#, Java, PowerShell, SQL Server, NUnit, GoogleTest/GoogleMock, TeamCity, vSphere, packer/vagrant"),
+  ("Languages & systems", "Rust, C++, C, Python, Tokio, WebAssembly and embedded firmware"),
+  ("Embedded & networking", "ARM Cortex-M, Embassy, USB, eBPF/XDP, packet inspection, rail protocols and MQTT"),
+  ("Backend & data", "PostgreSQL, MySQL, Elasticsearch, Redis, RabbitMQ, FastAPI and OAuth 2.0"),
+  ("Cloud & infrastructure", "Kubernetes, Helm, Docker, Azure, Terraform, Flux and GitHub Actions"),
+  ("Testing & observability", "Hardware-in-the-loop testing, behaviour-driven development, pytest, Datadog and Grafana"),
+  ("Technical leadership", "Cross-team roadmaps, architecture decisions, migration planning, rollback strategies and code review"),
 )
 
 #section("Selected Projects")
-#entry("Author", "STDA Sailboat Simulator", "GitHub", "2023 – Present", list(
+#project("STDA Sailboat Simulator", "https://github.com/jscarrott/stda-sailboat-simulator", "2023 – Present", list(
   item("", "Ported a six-degree-of-freedom sailboat model to Rust. Shared a no_std controller between the simulator and nRF52840 firmware, with USB hardware-in-the-loop testing using Embassy."),
 ))
 
-#entry("Author", "Interactive Terminal Portfolio", "GitHub", "2026", list(
+#project("Interactive Terminal Portfolio", "https://github.com/jscarrott/website", "2026", list(
   item("", "Built an interactive Rust and WebAssembly portfolio with Ratzilla and WebGL2. Generated terminal, HTML and Typst PDF versions from shared Markdown."),
 ))
 
-#entry("Author", "Homebox Home Assistant Add-on", "GitHub", "2025 – Present", list(
+#project("Homebox Home Assistant Add-on", "https://github.com/jscarrott/homebox-addon", "2025 – Present", list(
   item("", "Maintained a Home Assistant add-on for Homebox. Automated upstream release tracking and resolved SQLite permissions and configuration issues during upgrades."),
 ))
 
-#entry("Author", "Hyperlocal", "GitHub", "2026", list(
+#project("Hyperlocal", "https://github.com/jscarrott/experiments/tree/main/hyperlocal", "2026", list(
   item("", "Built a map for sharing place recommendations within invitation-only groups using AT Protocol Spaces."),
 ))
 

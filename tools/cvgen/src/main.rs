@@ -26,6 +26,7 @@ struct Entry {
     demo: String,
     bullets: Vec<Bullet>,
     cv_bullets: Option<Vec<Bullet>>,
+    repo: String,
 }
 
 struct Bullet {
@@ -134,6 +135,7 @@ fn parse_entry(path: &Path) -> Entry {
         demo: field(&fm, "demo"),
         bullets: body_bullets(site),
         cv_bullets: cv,
+        repo: field(&fm, "repo"),
     }
 }
 
@@ -274,23 +276,30 @@ fn ts(s: &str) -> String {
     s.replace('\\', "\\\\").replace('"', "\\\"")
 }
 
-const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
+const TYPST_HELPERS: &str = r###"#let dark = sys.inputs.at("theme", default: "light") == "dark"
+#let paper = if dark { rgb("#2E3440") } else { white }
+#let ink = if dark { rgb("#ECEFF4") } else { rgb("#2E3440") }
+#let muted = if dark { rgb("#D8DEE9") } else { rgb("#4C566A") }
+#let accent = if dark { rgb("#88C0D0") } else { rgb("#5E81AC") }
+#let frost = if dark { rgb("#8FBCBB") } else { rgb("#40658C") }
+#let divider = if dark { rgb("#4C566A") } else { rgb("#D8DEE9") }
+#let employer = if dark { ink } else { rgb("#3B4252") }
+#set page(fill: paper, paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
 // Left-aligned and unhyphenated: easier to scan than justified text, and no
 // tool names split across lines.
-#set text(font: "Liberation Sans", size: 9.8pt, fill: rgb("#2b2b2b"), hyphenate: false)
-#set par(justify: false, leading: 0.6em)
-#set list(spacing: 0.55em)
+#set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
+#set par(justify: false, leading: 0.72em)
+#set list(tight: false, spacing: 0.55em)
 
-#let accent = rgb("#27ae60")
-#let muted = rgb("#4f4f4f")
 
 // Headings are sticky so they never end up alone at the bottom of a page.
 #let section(title) = {
   v(3pt)
   block(sticky: true, below: 6pt, {
-    text(size: 13pt, weight: "bold", fill: accent, smallcaps(title))
-    v(1pt)
-    line(length: 100%, stroke: 0.6pt + accent)
+    text(size: 13pt, weight: "bold", fill: frost, title)
+    v(-4pt)
+    line(length: 100%, stroke: 0.7pt + divider)
+    v(5pt)
   })
 }
 
@@ -298,7 +307,7 @@ const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, ri
 #let skills(..rows) = block(breakable: false, grid(
   columns: (33%, 1fr),
   column-gutter: 10pt,
-  row-gutter: 8pt,
+  row-gutter: 12pt,
   ..rows.pos().map(((name, items)) => (text(weight: "bold", name), text(fill: muted, items))).flatten(),
 ))
 
@@ -307,33 +316,47 @@ const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, ri
   if lead == "" { text(fill: muted, rest) } else { strong(lead) + " — " + text(fill: muted, rest) }
 }
 
-// Title and organisation on the left, location and dates on the right, all
-// on one line; the title stays with the first bullet across page breaks.
+#let project(name, url, date, body) = block(breakable: false, above: 10pt, {
+  grid(columns: (1fr, auto),
+    link(url, text(fill: frost, weight: "bold", name)),
+    text(fill: muted, date),
+  )
+  v(4pt)
+  body
+  v(6pt)
+})
+
+// Give the employer and the role separate rows so neither competes with dates.
 #let entry(title, org, location, date, body) = {
   block(below: 7pt, {
-    block(sticky: true, below: 0.6em, grid(
+    block(sticky: true, grid(
       columns: (1fr, auto),
-      text(weight: "bold", title) + text(", " + org),
-      {
-        if location != "" { text(fill: muted, style: "italic", location + "  ·  ") }
-        text(fill: muted, date)
-      },
+      column-gutter: 9pt,
+      row-gutter: 3pt,
+      text(weight: "bold", fill: employer, org), align(right, text(fill: muted, date)),
+      text(weight: "medium", title), align(right, text(fill: muted, style: "italic", location)),
     ))
-    show list.item: it => block(breakable: false, it)
+    v(5pt)
+    show list.item: it => block(breakable: false, below: 5pt, it)
     body
+    v(7pt)
   })
 }
 "###;
 
 fn emit_typst_entries(o: &mut String, entries: &[Entry]) {
     for e in entries {
-        o.push_str(&format!(
-            "#entry(\"{}\", \"{}\", \"{}\", \"{}\", list(\n",
-            ts(&e.title),
-            ts(&e.org),
-            ts(&e.location),
-            ts(&e.date)
-        ));
+        if e.repo.is_empty() {
+            o.push_str(&format!(
+                "#entry(\"{}\", \"{}\", \"{}\", \"{}\", list(\n",
+                ts(&e.title), ts(&e.org), ts(&e.location), ts(&e.date)
+            ));
+        } else {
+            o.push_str(&format!(
+                "#project(\"{}\", \"{}\", \"{}\", list(\n",
+                ts(&e.org), ts(&e.repo), ts(&e.date)
+            ));
+        }
         for b in e.cv_bullets.as_ref().unwrap_or(&e.bullets) {
             o.push_str(&format!("  item(\"{}\", \"{}\"),\n", ts(&b.lead), ts(&b.rest)));
         }
@@ -377,7 +400,7 @@ fn emit_typst(
     o.push_str(TYPST_HELPERS);
     o.push('\n');
     o.push_str(&format!(
-        "#align(center)[\n  #text(size: 26pt)[{} #text(fill: accent, weight: \"bold\")[{}]]\n  #linebreak()\n  #v(1pt)\n  #text(size: 11pt, fill: muted, \"{}\")\n  #v(2pt)\n  #text(size: 9pt)[#show link: set text(fill: accent)\n    #({}).join(\"  |  \")]\n]\n#v(4pt)\n\n",
+        "#align(center)[\n  #text(size: 26pt)[{} #text(fill: accent, weight: \"bold\")[{}]]\n  #linebreak()\n  #v(1pt)\n  #text(size: 11pt, fill: muted, \"{}\")\n  #v(2pt)\n  #text(size: 9pt)[#show link: set text(fill: frost)\n    #({}).join(\"  |  \")]\n]\n#v(4pt)\n\n",
         first,
         last,
         ts(&field(profile, "cv_position")),
@@ -390,7 +413,16 @@ fn emit_typst(
     o.push_str("#section(\"Experience\")\n");
     emit_typst_entries(&mut o, experience);
 
-    o.push_str("#section(\"Skills\")\n");
+    o.push_str("#pagebreak()\n");
+    o.push_str(&format!(
+        r#"#grid(columns: (1fr, auto),
+  text(size: 10pt, weight: "bold", fill: employer, "{} {}"),
+  text(font: "Liberation Mono", size: 9pt, fill: muted, "CV  /  02"),
+)
+#section("Technical Skills")
+"#,
+        ts(&first), ts(&last)
+    ));
     o.push_str("#skills(\n");
     for s in skills {
         o.push_str(&format!(
@@ -565,7 +597,7 @@ fn emit_cv_html(
     o.push_str(&format!("          <span>{}</span>\n", esc(&location)));
     // Compiled from cv.typ and published alongside the site by CI.
     o.push_str(&format!(
-        "          <a href=\"{0}-{1}-CV.pdf\" download>Download CV (PDF)</a>\n",
+        "          <a href=\"{0}-{1}-CV.pdf\" download>Download CV (PDF)</a>\n          <a href=\"{0}-{1}-CV-Dark.pdf\" download>Nord Dark CV (PDF)</a>\n",
         esc(&first),
         esc(&last)
     ));
@@ -724,6 +756,7 @@ fn main() {
     let profile = parse_profile(&fs::read_to_string(content.join("profile.yaml")).unwrap());
     let about = parse_about(&fs::read_to_string(content.join("about.md")).unwrap());
     let skills = parse_skills(&fs::read_to_string(content.join("skills.md")).unwrap());
+    let cv_skills = parse_skills(&fs::read_to_string(content.join("cv-skills.md")).unwrap());
     let experience = parse_entries(&content.join("experience"));
     let education = parse_entries(&content.join("education"));
     let projects = parse_entries(&content.join("projects"));
@@ -735,7 +768,7 @@ fn main() {
         ),
         (
             root.join("cv.typ"),
-            emit_typst(&profile, &skills, &experience, &education, &projects),
+            emit_typst(&profile, &cv_skills, &experience, &education, &projects),
         ),
         (
             root.join("jscarrott/index.html"),

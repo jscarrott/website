@@ -2,6 +2,7 @@
 title: Author
 org: Interactive Terminal Portfolio
 location: GitHub
+repo: https://github.com/jscarrott/website
 date: 2026
 emoji: "💻"
 accent: teal

@@ -2,6 +2,7 @@
 title: Author
 org: STDA Sailboat Simulator
 location: GitHub
+repo: https://github.com/jscarrott/stda-sailboat-simulator
 date: 2023 – Present
 emoji: "⛵"
 accent: orange

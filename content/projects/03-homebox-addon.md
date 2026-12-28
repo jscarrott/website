@@ -2,6 +2,7 @@
 title: Author
 org: Homebox Home Assistant Add-on
 location: GitHub
+repo: https://github.com/jscarrott/homebox-addon
 date: 2025 – Present
 emoji: "🏠"
 accent: purple

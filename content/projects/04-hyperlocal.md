@@ -2,6 +2,7 @@
 title: Author
 org: Hyperlocal
 location: GitHub
+repo: https://github.com/jscarrott/experiments/tree/main/hyperlocal
 date: 2026
 emoji: "📍"
 accent: purple
