@@ -15,7 +15,7 @@
 // tool names split across lines.
 #set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
 #set par(justify: false, leading: 0.72em)
-#set list(tight: false, spacing: 0.55em)
+#set list(tight: false, spacing: 1.25em)
 
 
 // Headings are sticky so they never end up alone at the bottom of a page.
@@ -73,7 +73,7 @@
   #text(size: 26pt)[John #text(fill: accent, weight: "bold")[Scarrott]]
   #linebreak()
   #v(1pt)
-  #text(size: 11pt, fill: muted, "Platform Lead · Rust & Systems Engineer")
+  #text(size: 11pt, fill: muted, "Platform Lead · Systems Architecture & Rust Engineering")
   #v(2pt)
   #text(size: 9pt)[#show link: set text(fill: frost)
     #((link("mailto:john@scarrotts.uk", "john@scarrotts.uk"), "+44 7733 298950", link("https://www.jscarrott.com", "www.jscarrott.com"), link("https://github.com/jscarrott", "github.com/jscarrott"), "Barnstaple, Devon, UK",)).join("  |  ")]
@@ -81,17 +81,17 @@
 #v(4pt)
 
 #section("Profile")
-#"Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway security. At RazorSecure, I guide architectural decisions across on-train software and cloud services. My work focuses on high-performance networking, fault isolation and modernising live systems."
+#"Platform lead and Rust engineer with over a decade of experience in safety-critical avionics, embedded systems and railway cybersecurity. At RazorSecure, I lead technical decision-making across engineering teams and modernise systems already in service. I design and build software for both on-train networks and the cloud services that support them."
 
 #section("Experience")
 #entry("Senior Rust Software Engineer & Platform Lead", "RazorSecure", "Remote", "December 2019 – Present", list(
-  item("Technical leadership", "Own the technical roadmap for the on-train detection agent. Coordinate architecture across embedded software, backend services and the web application, including support for offline updates."),
-  item("Rust migration", "Led the incremental migration of a production railway intrusion detection agent from Python to Rust, keeping the system operational throughout the transition."),
-  item("Fault isolation", "Designed a recovery mechanism that restarts failed monitors independently so the rest of the agent continues processing traffic."),
-  item("Packet inspection", "Designed and built high-performance packet inspection software in Rust for resource-constrained railway equipment. Developed a firewall for an embedded rail security gateway."),
-  item("Release engineering", "Standardised deployment across cloud, on-site and air-gapped environments. Automated the release process for distributed services."),
-  item("Database performance", "Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing."),
-  item("Test infrastructure", "Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated integration tests using MQTT."),
+  item("Technical leadership", "Set technical direction across engineering teams and own the roadmap for the on-train intrusion detection agent. Coordinate changes across embedded software, backend services and the web application."),
+  item("Rust migration", "Led the migration of the agent from Python to Rust, replacing components incrementally to keep the system in service."),
+  item("Platform architecture", "Standardised and automated releases across cloud, on-site and air-gapped installations. Planned offline updates for trains on isolated networks."),
+  item("AI-assisted development", "Led work to adapt coding agents to team standards. Shared a test-first workflow and automated formatting and commit checks for Rust and Python."),
+  item("Engineering tools", "Built a Rust and React platform linking requirements to test plans, evidence and sign-off. Developed rail traffic simulators and automated integration tests using MQTT."),
+  item("Systems engineering", "Built packet inspection software in Rust for resource-constrained railway hardware and a firewall for an embedded gateway. Designed the agent to restart failed monitors while the others continue inspecting traffic."),
+  item("Production reliability", "Coordinate releases and investigate incidents. Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing."),
 ))
 
 #entry("Software Engineer", "Helitune/Beran Instruments", "Torrington, North Devon", "June 2015 – December 2019", list(
@@ -108,17 +108,21 @@
 )
 #section("Technical Skills")
 #skills(
-  ("Languages & systems", "Rust, C++, C, Python, Tokio, WebAssembly and embedded firmware"),
-  ("Embedded & networking", "ARM Cortex-M, Embassy, USB, eBPF/XDP, packet inspection, rail protocols and MQTT"),
-  ("Backend & data", "PostgreSQL, MySQL, Elasticsearch, Redis, RabbitMQ, FastAPI and OAuth 2.0"),
-  ("Cloud & infrastructure", "Kubernetes, Helm, Docker, Azure, Terraform, Flux and GitHub Actions"),
-  ("Testing & observability", "Hardware-in-the-loop testing, behaviour-driven development, pytest, Datadog and Grafana"),
-  ("Technical leadership", "Cross-team roadmaps, architecture decisions, migration planning, rollback strategies and code review"),
+  ("Technical Leadership & Architecture", "Technical strategy, architectural decisions, cross-team coordination, technology evaluation, migration planning, engineering standards and risk management"),
+  ("Systems Programming", "Rust, C++, C, Python, Tokio, WebAssembly and embedded firmware"),
+  ("Embedded Systems & Networking", "ARM Cortex-M, Embassy, USB, eBPF/XDP, packet inspection, rail protocols and MQTT"),
+  ("Distributed Systems & Data", "PostgreSQL, MySQL, Elasticsearch, Redis, RabbitMQ, FastAPI and OAuth 2.0"),
+  ("Cloud & Infrastructure", "Kubernetes, Helm, Docker, Azure, Terraform, Flux and GitHub Actions"),
+  ("Testing & Observability", "Hardware-in-the-loop testing, behaviour-driven development, pytest, Datadog and Grafana"),
 )
 
 #section("Selected Projects")
 #project("STDA Sailboat Simulator", "https://github.com/jscarrott/stda-sailboat-simulator", "2023 – Present", list(
   item("", "Ported a six-degree-of-freedom sailboat model to Rust. Shared a no_std controller between the simulator and nRF52840 firmware, with USB hardware-in-the-loop testing using Embassy."),
+))
+
+#project("Wyrcan", "https://github.com/jscarrott/wyrcan", "2026", list(
+  item("", "Built a Rust task board for Claude Code with written handovers, isolated workspaces for pull request reviews and human approval of draft comments."),
 ))
 
 #project("Interactive Terminal Portfolio", "https://github.com/jscarrott/website", "2026", list(
@@ -127,10 +131,6 @@
 
 #project("Homebox Home Assistant Add-on", "https://github.com/jscarrott/homebox-addon", "2025 – Present", list(
   item("", "Maintained a Home Assistant add-on for Homebox. Automated upstream release tracking and resolved SQLite permissions and configuration issues during upgrades."),
-))
-
-#project("Hyperlocal", "https://github.com/jscarrott/experiments/tree/main/hyperlocal", "2026", list(
-  item("", "Built a map for sharing place recommendations within invitation-only groups using AT Protocol Spaces."),
 ))
 
 #section("Education & Training")

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>John Scarrott — Platform Lead · Rust &amp; Systems Engineer</title>
-  <meta name="description" content="John Scarrott — Platform Lead · Rust &amp; Systems Engineer. Interactive terminal CV with a plain-text view." />
+  <title>John Scarrott — Platform Lead · Systems Architecture &amp; Rust Engineering</title>
+  <meta name="description" content="John Scarrott — Platform Lead · Systems Architecture &amp; Rust Engineering. Interactive terminal CV with a plain-text view." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/fira_code.min.css" />
   <style>
 :root {
@@ -58,6 +58,8 @@ html[data-view="plain"] #terminal-root { display: none; }
 #cv ul { margin: 0; padding-left: 22px; }
 #cv li { margin-bottom: 6px; }
 #cv li strong { display: block; color: var(--yellow); font-weight: 600; }
+#leadership h3 { color: var(--yellow); font-size: 1rem; margin: 0; }
+#leadership p { margin: 0 0 16px; }
 dl.skills { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; }
 dl.skills dt { color: var(--frost); font-weight: 600; }
 dl.skills dd { margin: 0; }
@@ -82,8 +84,8 @@ dl.skills dd { margin: 0; }
   <main id="cv">
       <header class="cv-header">
         <h1>John <span class="accent">Scarrott</span></h1>
-        <p class="tagline">Platform Lead · Rust &amp; Systems Engineer</p>
-        <p>From embedded controllers to distributed infrastructure.</p>
+        <p class="tagline">Platform Lead · Systems Architecture &amp; Rust Engineering</p>
+        <p>Shaping technical direction from embedded systems to distributed infrastructure.</p>
         <p class="contact">
           <a href="mailto:john@scarrotts.uk">john@scarrotts.uk</a>
           <span>+44 7733 298950</span>
@@ -97,8 +99,9 @@ dl.skills dd { margin: 0; }
       <section id="about">
         <h2>About</h2>
         <p>I'm John, a software engineer and platform lead based in North Devon.</p>
-        <p>I build software that helps people understand what's happening inside machines. I started out writing software to measure helicopter vibration. These days I look for signs of trouble in the network traffic on trains.</p>
-        <p>At RazorSecure, I lead the design of the software on board trains and the services that support it. One of my biggest projects was moving our intrusion detection agent from Python to Rust while keeping it in service.</p>
+        <p>I've spent my career building software that interacts with the physical world. I started out measuring vibration in helicopter rotors. These days I work on protecting railway networks.</p>
+        <p>At RazorSecure, I set technical direction across our engineering teams. When we plan a release, I have to consider both the cloud services we can update directly and the trains that operate on isolated networks.</p>
+        <p>I also write Rust for embedded systems. I particularly enjoy high-performance networking and designing software that keeps running when a component fails.</p>
         <p>Outside work, I'm building an autonomous sailboat, experimenting with embedded Rust and occasionally turning perfectly ordinary websites into terminals.</p>
       </section>
       <section id="experience">
@@ -107,14 +110,14 @@ dl.skills dd { margin: 0; }
           <h3>🚀 Senior Rust Software Engineer &amp; Platform Lead<span class="org"> — RazorSecure</span></h3>
           <p class="meta">December 2019 – Present · Remote</p>
           <ul>
-            <li><strong>Platform architecture and leadership</strong> I own the technical roadmap for the on-train detection agent and coordinate architectural decisions across embedded software, backend services and the web application. That includes planning how to deliver updates to trains on isolated networks.</li>
-            <li><strong>Incremental migration from Python to Rust</strong> I led the migration of our intrusion detection agent from Python to Rust. We replaced components in stages so the agent could stay in service throughout the transition.</li>
-            <li><strong>Fault-tolerant agent architecture</strong> I designed the agent so that a failed monitor can restart independently while the others continue inspecting traffic.</li>
-            <li><strong>High-performance packet inspection</strong> I designed and built packet inspection software in Rust for railway equipment with limited processing power and memory. I also developed a firewall for an embedded rail security gateway.</li>
-            <li><strong>Cloud and on-site deployment</strong> I brought our services into a common release process for cloud, on-site and air-gapped installations. Automating releases gave the team a consistent way to deploy the platform across those environments.</li>
-            <li><strong>Database performance</strong> I led changes to how we store and process alerts. Improving indexing and batch processing allowed large jobs to complete without running out of memory.</li>
-            <li><strong>Railway simulation and automated testing</strong> To test the agent under realistic operating conditions, I built tools that generate network traffic and GPS readings along real rail routes. Our continuous integration tests exercise the messaging path through a live MQTT broker.</li>
-            <li><strong>Requirements traceability and test evidence</strong> I built the Rust and React platform that RazorSecure uses for all manual testing. Teams can trace requirements to versioned test plans, capture evidence, sign off results and generate PDF reports.</li>
+            <li><strong>Technical leadership</strong> I lead technical decision-making across RazorSecure's engineering teams and own the technical roadmap for our on-train intrusion detection agent. I work with the teams to decide which changes belong on the train, in backend services or in the web application.</li>
+            <li><strong>Modernising a live system</strong> I led the migration of the agent from Python to Rust. We replaced components in stages so the agent could stay in service throughout the transition.</li>
+            <li><strong>Platform architecture</strong> I standardised how we package and release services for cloud, on-site and air-gapped installations. I also planned how to deliver updates to trains on isolated networks.</li>
+            <li><strong>AI-assisted development</strong> I led work to adapt coding agents to our engineering standards. I built shared hooks that format Rust and Python files as agents edit them and check commit messages before a push. I also added a command that creates GitHub issues from our templates.</li>
+            <li><strong>Engineering tools</strong> I built the Rust and React platform our teams use for manual testing. It links requirements to versioned test plans, evidence and sign-off, and generates PDF reports.</li>
+            <li><strong>Railway simulation</strong> I built tools that generate network traffic and GPS readings along real rail routes. Our automated tests exercise the agent's messaging path through a live MQTT broker.</li>
+            <li><strong>Packet inspection and fault isolation</strong> I built packet inspection software in Rust for railway equipment with limited processing power and memory. I designed the agent to restart failed monitors independently and developed a firewall for an embedded rail security gateway.</li>
+            <li><strong>Production reliability</strong> I coordinate releases and investigate production issues. When large alert-processing jobs ran out of memory, I led changes to database indexing and batch processing that allowed those jobs to finish.</li>
           </ul>
         </article>
         <article class="entry" id="experience/helitune">
@@ -129,15 +132,32 @@ dl.skills dd { margin: 0; }
           </ul>
         </article>
       </section>
+      <section id="leadership">
+        <h2>Technical Leadership</h2>
+        <h3>Planning a migration</h3>
+        <p>I wanted to avoid switching the entire intrusion detection agent over to Rust in a single release. We replaced one Python component at a time, putting each new component into service while the rest of the agent kept running.</p>
+        <h3>Introducing AI coding agents</h3>
+        <p>When colleagues ask how I work with Claude Code and Codex, I start with the tests. Once I have a plan, I ask the agent to write a test. I run it and check that it fails for the reason I expect before asking the agent to implement the change.</p>
+        <h3>Designing for offline use</h3>
+        <p>A release plan that assumes a permanent connection to the cloud leaves out trains on isolated networks. I made offline updates part of the roadmap and brought cloud, on-site and air-gapped installations into a common release process.</p>
+        <h3>Limiting the impact of faults</h3>
+        <p>Restarting the whole agent when one monitor fails would interrupt every other monitor. I designed the agent to restart just the failed monitor so the others keep inspecting traffic.</p>
+        <h3>Sharing engineering practice</h3>
+        <p>At Helitune, I led the move from TFS to Git. I taught colleagues how to use distributed version control, introduced code review and set up continuous integration so the team could check changes before release.</p>
+      </section>
       <section id="skills">
         <h2>Skills</h2>
         <dl class="skills">
+          <dt>Technical Leadership &amp; Architecture</dt>
+          <dd>Technical strategy, architecture decisions, cross-team planning, technology evaluation, migration and rollback planning, engineering standards and risk management</dd>
           <dt>Systems Programming</dt>
           <dd>Rust (Tokio async, FFI elimination, multi-call binaries, eBPF/XDP), C++, C</dd>
+          <dt>AI Coding Harnesses</dt>
+          <dd>Claude Code, Codex, custom skills and hooks, test-driven development with coding agents and Model Context Protocol (MCP) servers</dd>
           <dt>Rust Applications &amp; UI</dt>
           <dd>Loco, GPUI desktop apps, ratatui TUIs, WebAssembly (ratzilla)</dd>
           <dt>Backend &amp; APIs</dt>
-          <dd>Python (FastAPI, Pydantic v2, Celery, uv), MCP servers, OAuth 2.0/PKCE &amp; SSO</dd>
+          <dd>Python (FastAPI, Pydantic v2, Celery, uv), OAuth 2.0/PKCE &amp; SSO</dd>
           <dt>Frontend</dt>
           <dd>TypeScript, React (Mantine, TanStack Query, React Router), Vite, Playwright</dd>
           <dt>Databases</dt>
@@ -152,8 +172,6 @@ dl.skills dd { margin: 0; }
           <dd>Rail network protocols, ELR/miles-and-chains, DPI/Suricata, SNMP, MQTT, ARP, GPS/NMEA/gpsd</dd>
           <dt>Engineering Practice</dt>
           <dd>Strangler-fig migration, TDD &amp; BDD (Pytest, cargo test), Conventional Commits &amp; release automation, ADRs, C4/D2 architecture modelling, secure-by-design</dd>
-          <dt>Leadership</dt>
-          <dd>Cross-platform roadmapping, technical-direction setting, migration &amp; rollback planning, effort estimation</dd>
           <dt>Project Organisation</dt>
           <dd>GitHub Issues &amp; Epics, JIRA, Confluence, Agile/SCRUM</dd>
           <dt>Previously (not current)</dt>
@@ -169,6 +187,14 @@ dl.skills dd { margin: 0; }
             <li><strong>How do you test an autonomous sailboat without putting it in the water?</strong> I built a simulator to see how the boat follows a route on a nautical chart before I try it on the water.</li>
             <li><strong>From the laptop to the boat</strong> I ported a six-degree-of-freedom sailing model to Rust. I wrote the heading and sail trim controller as a no_std Rust crate. It runs on both my laptop and an nRF52840 microcontroller.</li>
             <li><strong>Testing the real controller</strong> The simulator sends sensor readings over USB. The board runs the autopilot and sends rudder and sail commands back. I can test the hardware while the boat stays on my desk.</li>
+          </ul>
+        </article>
+        <article class="entry" id="projects/wyrcan">
+          <h3>📋 Author<span class="org"> — Wyrcan</span></h3>
+          <p class="meta">2026 · GitHub</p>
+          <ul>
+            <li><strong>Keeping track of coding agents</strong> I built a terminal task board in Rust to track what each Claude Code session is working on. Before a task moves to review, the board requires a written handover and a pull request or an explanation for each repository that changed.</li>
+            <li><strong>Reviewing a pull request</strong> Wyrcan opens each review in a separate Jujutsu workspace. I work through the changes with Claude, which drafts comments for me to approve before it posts them.</li>
           </ul>
         </article>
         <article class="entry" id="projects/website">

@@ -38,8 +38,8 @@ pub struct SkillCategory {
 
 pub const PROFILE: Profile = Profile {
     name: "John Scarrott",
-    position: "Platform Lead · Rust & Systems Engineer",
-    tagline: "From embedded controllers to distributed infrastructure.",
+    position: "Platform Lead · Systems Architecture & Rust Engineering",
+    tagline: "Shaping technical direction from embedded systems to distributed infrastructure.",
     email: "john@scarrotts.uk",
     phone: "+44 7733 298950",
     homepage: "www.jscarrott.com",
@@ -50,17 +50,29 @@ pub const PROFILE: Profile = Profile {
 pub const ABOUT: &[&str] = &[
     "I'm John, a software engineer and platform lead based in North Devon.",
     "",
-    "I build software that helps people understand what's happening inside machines. I started out writing software to measure helicopter vibration. These days I look for signs of trouble in the network traffic on trains.",
+    "I've spent my career building software that interacts with the physical world. I started out measuring vibration in helicopter rotors. These days I work on protecting railway networks.",
     "",
-    "At RazorSecure, I lead the design of the software on board trains and the services that support it. One of my biggest projects was moving our intrusion detection agent from Python to Rust while keeping it in service.",
+    "At RazorSecure, I set technical direction across our engineering teams. When we plan a release, I have to consider both the cloud services we can update directly and the trains that operate on isolated networks.",
+    "",
+    "I also write Rust for embedded systems. I particularly enjoy high-performance networking and designing software that keeps running when a component fails.",
     "",
     "Outside work, I'm building an autonomous sailboat, experimenting with embedded Rust and occasionally turning perfectly ordinary websites into terminals.",
 ];
 
+pub const LEADERSHIP: &[SkillCategory] = &[
+    SkillCategory { name: "Planning a migration", items: "I wanted to avoid switching the entire intrusion detection agent over to Rust in a single release. We replaced one Python component at a time, putting each new component into service while the rest of the agent kept running." },
+    SkillCategory { name: "Introducing AI coding agents", items: "When colleagues ask how I work with Claude Code and Codex, I start with the tests. Once I have a plan, I ask the agent to write a test. I run it and check that it fails for the reason I expect before asking the agent to implement the change." },
+    SkillCategory { name: "Designing for offline use", items: "A release plan that assumes a permanent connection to the cloud leaves out trains on isolated networks. I made offline updates part of the roadmap and brought cloud, on-site and air-gapped installations into a common release process." },
+    SkillCategory { name: "Limiting the impact of faults", items: "Restarting the whole agent when one monitor fails would interrupt every other monitor. I designed the agent to restart just the failed monitor so the others keep inspecting traffic." },
+    SkillCategory { name: "Sharing engineering practice", items: "At Helitune, I led the move from TFS to Git. I taught colleagues how to use distributed version control, introduced code review and set up continuous integration so the team could check changes before release." },
+];
+
 pub const SKILLS: &[SkillCategory] = &[
+    SkillCategory { name: "Technical Leadership & Architecture", items: "Technical strategy, architecture decisions, cross-team planning, technology evaluation, migration and rollback planning, engineering standards and risk management" },
     SkillCategory { name: "Systems Programming", items: "Rust (Tokio async, FFI elimination, multi-call binaries, eBPF/XDP), C++, C" },
+    SkillCategory { name: "AI Coding Harnesses", items: "Claude Code, Codex, custom skills and hooks, test-driven development with coding agents and Model Context Protocol (MCP) servers" },
     SkillCategory { name: "Rust Applications & UI", items: "Loco, GPUI desktop apps, ratatui TUIs, WebAssembly (ratzilla)" },
-    SkillCategory { name: "Backend & APIs", items: "Python (FastAPI, Pydantic v2, Celery, uv), MCP servers, OAuth 2.0/PKCE & SSO" },
+    SkillCategory { name: "Backend & APIs", items: "Python (FastAPI, Pydantic v2, Celery, uv), OAuth 2.0/PKCE & SSO" },
     SkillCategory { name: "Frontend", items: "TypeScript, React (Mantine, TanStack Query, React Router), Vite, Playwright" },
     SkillCategory { name: "Databases", items: "PostgreSQL (advanced indexing & partition tuning), MySQL, SQLite, QuestDB, Elasticsearch, Redis, RabbitMQ" },
     SkillCategory { name: "Containerisation & Orchestration", items: "Docker, Podman, Kubernetes, Helm, GKE, AKS, Talos Linux, Rook-Ceph, MetalLB" },
@@ -68,7 +80,6 @@ pub const SKILLS: &[SkillCategory] = &[
     SkillCategory { name: "Observability", items: "Grafana, Datadog APM, statsd" },
     SkillCategory { name: "Domain & Protocols", items: "Rail network protocols, ELR/miles-and-chains, DPI/Suricata, SNMP, MQTT, ARP, GPS/NMEA/gpsd" },
     SkillCategory { name: "Engineering Practice", items: "Strangler-fig migration, TDD & BDD (Pytest, cargo test), Conventional Commits & release automation, ADRs, C4/D2 architecture modelling, secure-by-design" },
-    SkillCategory { name: "Leadership", items: "Cross-platform roadmapping, technical-direction setting, migration & rollback planning, effort estimation" },
     SkillCategory { name: "Project Organisation", items: "GitHub Issues & Epics, JIRA, Confluence, Agile/SCRUM" },
     SkillCategory { name: "Previously (not current)", items: "C#/WPF, F#, Java, PowerShell, SQL Server, NUnit, GoogleTest/GoogleMock, TeamCity, vSphere, packer/vagrant" },
 ];
@@ -84,14 +95,14 @@ pub const EXPERIENCE: &[Entry] = &[
         accent: "yellow",
         demo: "",
         bullets: &[
-            Bullet { lead: "Platform architecture and leadership", rest: "I own the technical roadmap for the on-train detection agent and coordinate architectural decisions across embedded software, backend services and the web application. That includes planning how to deliver updates to trains on isolated networks." },
-            Bullet { lead: "Incremental migration from Python to Rust", rest: "I led the migration of our intrusion detection agent from Python to Rust. We replaced components in stages so the agent could stay in service throughout the transition." },
-            Bullet { lead: "Fault-tolerant agent architecture", rest: "I designed the agent so that a failed monitor can restart independently while the others continue inspecting traffic." },
-            Bullet { lead: "High-performance packet inspection", rest: "I designed and built packet inspection software in Rust for railway equipment with limited processing power and memory. I also developed a firewall for an embedded rail security gateway." },
-            Bullet { lead: "Cloud and on-site deployment", rest: "I brought our services into a common release process for cloud, on-site and air-gapped installations. Automating releases gave the team a consistent way to deploy the platform across those environments." },
-            Bullet { lead: "Database performance", rest: "I led changes to how we store and process alerts. Improving indexing and batch processing allowed large jobs to complete without running out of memory." },
-            Bullet { lead: "Railway simulation and automated testing", rest: "To test the agent under realistic operating conditions, I built tools that generate network traffic and GPS readings along real rail routes. Our continuous integration tests exercise the messaging path through a live MQTT broker." },
-            Bullet { lead: "Requirements traceability and test evidence", rest: "I built the Rust and React platform that RazorSecure uses for all manual testing. Teams can trace requirements to versioned test plans, capture evidence, sign off results and generate PDF reports." },
+            Bullet { lead: "Technical leadership", rest: "I lead technical decision-making across RazorSecure's engineering teams and own the technical roadmap for our on-train intrusion detection agent. I work with the teams to decide which changes belong on the train, in backend services or in the web application." },
+            Bullet { lead: "Modernising a live system", rest: "I led the migration of the agent from Python to Rust. We replaced components in stages so the agent could stay in service throughout the transition." },
+            Bullet { lead: "Platform architecture", rest: "I standardised how we package and release services for cloud, on-site and air-gapped installations. I also planned how to deliver updates to trains on isolated networks." },
+            Bullet { lead: "AI-assisted development", rest: "I led work to adapt coding agents to our engineering standards. I built shared hooks that format Rust and Python files as agents edit them and check commit messages before a push. I also added a command that creates GitHub issues from our templates." },
+            Bullet { lead: "Engineering tools", rest: "I built the Rust and React platform our teams use for manual testing. It links requirements to versioned test plans, evidence and sign-off, and generates PDF reports." },
+            Bullet { lead: "Railway simulation", rest: "I built tools that generate network traffic and GPS readings along real rail routes. Our automated tests exercise the agent's messaging path through a live MQTT broker." },
+            Bullet { lead: "Packet inspection and fault isolation", rest: "I built packet inspection software in Rust for railway equipment with limited processing power and memory. I designed the agent to restart failed monitors independently and developed a firewall for an embedded rail security gateway." },
+            Bullet { lead: "Production reliability", rest: "I coordinate releases and investigate production issues. When large alert-processing jobs ran out of memory, I led changes to database indexing and batch processing that allowed those jobs to finish." },
         ],
     },
     Entry {
@@ -169,6 +180,20 @@ pub const PROJECTS: &[Entry] = &[
             Bullet { lead: "How do you test an autonomous sailboat without putting it in the water?", rest: "I built a simulator to see how the boat follows a route on a nautical chart before I try it on the water." },
             Bullet { lead: "From the laptop to the boat", rest: "I ported a six-degree-of-freedom sailing model to Rust. I wrote the heading and sail trim controller as a no_std Rust crate. It runs on both my laptop and an nRF52840 microcontroller." },
             Bullet { lead: "Testing the real controller", rest: "The simulator sends sensor readings over USB. The board runs the autopilot and sends rudder and sail commands back. I can test the hardware while the boat stays on my desk." },
+        ],
+    },
+    Entry {
+        slug: "wyrcan",
+        title: "Author",
+        org: "Wyrcan",
+        location: "GitHub",
+        date: "2026",
+        emoji: "📋",
+        accent: "purple",
+        demo: "",
+        bullets: &[
+            Bullet { lead: "Keeping track of coding agents", rest: "I built a terminal task board in Rust to track what each Claude Code session is working on. Before a task moves to review, the board requires a written handover and a pull request or an explanation for each repository that changed." },
+            Bullet { lead: "Reviewing a pull request", rest: "Wyrcan opens each review in a separate Jujutsu workspace. I work through the changes with Claude, which drafts comments for me to approve before it posts them." },
         ],
     },
     Entry {

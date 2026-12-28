@@ -1,7 +1,9 @@
 I'm John, a software engineer and platform lead based in North Devon.
 
-I build software that helps people understand what's happening inside machines. I started out writing software to measure helicopter vibration. These days I look for signs of trouble in the network traffic on trains.
+I've spent my career building software that interacts with the physical world. I started out measuring vibration in helicopter rotors. These days I work on protecting railway networks.
 
-At RazorSecure, I lead the design of the software on board trains and the services that support it. One of my biggest projects was moving our intrusion detection agent from Python to Rust while keeping it in service.
+At RazorSecure, I set technical direction across our engineering teams. When we plan a release, I have to consider both the cloud services we can update directly and the trains that operate on isolated networks.
+
+I also write Rust for embedded systems. I particularly enjoy high-performance networking and designing software that keeps running when a component fails.
 
 Outside work, I'm building an autonomous sailboat, experimenting with embedded Rust and occasionally turning perfectly ordinary websites into terminals.
