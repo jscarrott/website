@@ -2,23 +2,29 @@
 // Regenerate with: cargo run --manifest-path tools/cvgen/Cargo.toml
 // Compile with:    typst compile cv.typ
 #set document(title: "John Scarrott — Curriculum Vitae", author: "John Scarrott")
-#set page(paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
+#let dark = sys.inputs.at("theme", default: "light") == "dark"
+#let paper = if dark { rgb("#2E3440") } else { white }
+#let ink = if dark { rgb("#ECEFF4") } else { rgb("#2E3440") }
+#let muted = if dark { rgb("#D8DEE9") } else { rgb("#4C566A") }
+#let accent = if dark { rgb("#88C0D0") } else { rgb("#5E81AC") }
+#let frost = if dark { rgb("#8FBCBB") } else { rgb("#40658C") }
+#let divider = if dark { rgb("#4C566A") } else { rgb("#D8DEE9") }
+#let employer = if dark { ink } else { rgb("#3B4252") }
+#set page(fill: paper, paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
 // Left-aligned and unhyphenated: easier to scan than justified text, and no
 // tool names split across lines.
-#set text(font: "Liberation Sans", size: 11pt, fill: rgb("#2b2b2b"), hyphenate: false)
+#set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
 #set par(justify: false, leading: 0.72em)
 #set list(tight: false, spacing: 0.55em)
 
-#let accent = rgb("#09665f")
-#let muted = rgb("#4f4f4f")
 
 // Headings are sticky so they never end up alone at the bottom of a page.
 #let section(title) = {
   v(3pt)
   block(sticky: true, below: 6pt, {
-    text(size: 13pt, weight: "bold", fill: accent, smallcaps(title))
+    text(size: 13pt, weight: "bold", fill: frost, title)
     v(-4pt)
-    line(length: 100%, stroke: 0.6pt + accent)
+    line(length: 100%, stroke: 0.7pt + divider)
     v(5pt)
   })
 }
@@ -38,7 +44,7 @@
 
 #let project(name, url, date, body) = block(breakable: false, above: 10pt, {
   grid(columns: (1fr, auto),
-    link(url, text(fill: accent, weight: "bold", underline(name))),
+    link(url, text(fill: frost, weight: "bold", name)),
     text(fill: muted, date),
   )
   v(4pt)
@@ -53,7 +59,7 @@
       columns: (1fr, auto),
       column-gutter: 9pt,
       row-gutter: 3pt,
-      text(weight: "bold", org), align(right, text(fill: muted, date)),
+      text(weight: "bold", fill: employer, org), align(right, text(fill: muted, date)),
       text(weight: "medium", title), align(right, text(fill: muted, style: "italic", location)),
     ))
     v(5pt)
@@ -69,7 +75,7 @@
   #v(1pt)
   #text(size: 11pt, fill: muted, "Platform Lead · Rust & Systems Engineer")
   #v(2pt)
-  #text(size: 9pt)[#show link: set text(fill: accent)
+  #text(size: 9pt)[#show link: set text(fill: frost)
     #((link("mailto:john@scarrotts.uk", "john@scarrotts.uk"), "+44 7733 298950", link("https://www.jscarrott.com", "www.jscarrott.com"), link("https://github.com/jscarrott", "github.com/jscarrott"), "Barnstaple, Devon, UK",)).join("  |  ")]
 ]
 #v(4pt)
@@ -96,6 +102,10 @@
 ))
 
 #pagebreak()
+#grid(columns: (1fr, auto),
+  text(size: 10pt, weight: "bold", fill: employer, "John Scarrott"),
+  text(font: "Liberation Mono", size: 9pt, fill: muted, "CV  /  02"),
+)
 #section("Technical Skills")
 #skills(
   ("Languages & systems", "Rust, C++, C, Python, Tokio, WebAssembly and embedded firmware"),

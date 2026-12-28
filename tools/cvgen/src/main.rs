@@ -276,23 +276,29 @@ fn ts(s: &str) -> String {
     s.replace('\\', "\\\\").replace('"', "\\\"")
 }
 
-const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
+const TYPST_HELPERS: &str = r###"#let dark = sys.inputs.at("theme", default: "light") == "dark"
+#let paper = if dark { rgb("#2E3440") } else { white }
+#let ink = if dark { rgb("#ECEFF4") } else { rgb("#2E3440") }
+#let muted = if dark { rgb("#D8DEE9") } else { rgb("#4C566A") }
+#let accent = if dark { rgb("#88C0D0") } else { rgb("#5E81AC") }
+#let frost = if dark { rgb("#8FBCBB") } else { rgb("#40658C") }
+#let divider = if dark { rgb("#4C566A") } else { rgb("#D8DEE9") }
+#let employer = if dark { ink } else { rgb("#3B4252") }
+#set page(fill: paper, paper: "a4", margin: (left: 1.5cm, right: 1.5cm, top: 1.1cm, bottom: 1.2cm))
 // Left-aligned and unhyphenated: easier to scan than justified text, and no
 // tool names split across lines.
-#set text(font: "Liberation Sans", size: 11pt, fill: rgb("#2b2b2b"), hyphenate: false)
+#set text(font: "Liberation Sans", size: 11pt, fill: ink, hyphenate: false)
 #set par(justify: false, leading: 0.72em)
 #set list(tight: false, spacing: 0.55em)
 
-#let accent = rgb("#09665f")
-#let muted = rgb("#4f4f4f")
 
 // Headings are sticky so they never end up alone at the bottom of a page.
 #let section(title) = {
   v(3pt)
   block(sticky: true, below: 6pt, {
-    text(size: 13pt, weight: "bold", fill: accent, smallcaps(title))
+    text(size: 13pt, weight: "bold", fill: frost, title)
     v(-4pt)
-    line(length: 100%, stroke: 0.6pt + accent)
+    line(length: 100%, stroke: 0.7pt + divider)
     v(5pt)
   })
 }
@@ -312,7 +318,7 @@ const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, ri
 
 #let project(name, url, date, body) = block(breakable: false, above: 10pt, {
   grid(columns: (1fr, auto),
-    link(url, text(fill: accent, weight: "bold", underline(name))),
+    link(url, text(fill: frost, weight: "bold", name)),
     text(fill: muted, date),
   )
   v(4pt)
@@ -327,7 +333,7 @@ const TYPST_HELPERS: &str = r###"#set page(paper: "a4", margin: (left: 1.5cm, ri
       columns: (1fr, auto),
       column-gutter: 9pt,
       row-gutter: 3pt,
-      text(weight: "bold", org), align(right, text(fill: muted, date)),
+      text(weight: "bold", fill: employer, org), align(right, text(fill: muted, date)),
       text(weight: "medium", title), align(right, text(fill: muted, style: "italic", location)),
     ))
     v(5pt)
@@ -394,7 +400,7 @@ fn emit_typst(
     o.push_str(TYPST_HELPERS);
     o.push('\n');
     o.push_str(&format!(
-        "#align(center)[\n  #text(size: 26pt)[{} #text(fill: accent, weight: \"bold\")[{}]]\n  #linebreak()\n  #v(1pt)\n  #text(size: 11pt, fill: muted, \"{}\")\n  #v(2pt)\n  #text(size: 9pt)[#show link: set text(fill: accent)\n    #({}).join(\"  |  \")]\n]\n#v(4pt)\n\n",
+        "#align(center)[\n  #text(size: 26pt)[{} #text(fill: accent, weight: \"bold\")[{}]]\n  #linebreak()\n  #v(1pt)\n  #text(size: 11pt, fill: muted, \"{}\")\n  #v(2pt)\n  #text(size: 9pt)[#show link: set text(fill: frost)\n    #({}).join(\"  |  \")]\n]\n#v(4pt)\n\n",
         first,
         last,
         ts(&field(profile, "cv_position")),
@@ -407,7 +413,16 @@ fn emit_typst(
     o.push_str("#section(\"Experience\")\n");
     emit_typst_entries(&mut o, experience);
 
-    o.push_str("#pagebreak()\n#section(\"Technical Skills\")\n");
+    o.push_str("#pagebreak()\n");
+    o.push_str(&format!(
+        r#"#grid(columns: (1fr, auto),
+  text(size: 10pt, weight: "bold", fill: employer, "{} {}"),
+  text(font: "Liberation Mono", size: 9pt, fill: muted, "CV  /  02"),
+)
+#section("Technical Skills")
+"#,
+        ts(&first), ts(&last)
+    ));
     o.push_str("#skills(\n");
     for s in skills {
         o.push_str(&format!(
@@ -582,7 +597,7 @@ fn emit_cv_html(
     o.push_str(&format!("          <span>{}</span>\n", esc(&location)));
     // Compiled from cv.typ and published alongside the site by CI.
     o.push_str(&format!(
-        "          <a href=\"{0}-{1}-CV.pdf\" download>Download CV (PDF)</a>\n",
+        "          <a href=\"{0}-{1}-CV.pdf\" download>Download CV (PDF)</a>\n          <a href=\"{0}-{1}-CV-Dark.pdf\" download>Nord Dark CV (PDF)</a>\n",
         esc(&first),
         esc(&last)
     ));

@@ -381,7 +381,7 @@ impl App {
             | ClickAction::Back
             | ClickAction::Home
             | ClickAction::PlainView
-            | ClickAction::DownloadCv
+            | ClickAction::DownloadCv(_)
             | ClickAction::Steer(_)
             | ClickAction::Autopilot => {}
         }
@@ -399,7 +399,7 @@ impl App {
             // handler, which owns the state they act on.
             ClickAction::Toy(_)
             | ClickAction::PlainView
-            | ClickAction::DownloadCv
+            | ClickAction::DownloadCv(_)
             | ClickAction::Steer(_)
             | ClickAction::Autopilot => {}
         }
@@ -429,7 +429,7 @@ enum ClickAction {
     Back,
     Home,
     PlainView,
-    DownloadCv,
+    DownloadCv(&'static str),
     Steer(i8),
     Autopilot,
 }
@@ -817,12 +817,13 @@ fn switch_to_plain() {
 }
 
 /// The PDF CV, compiled from cv.typ and published next to the site by CI.
+const DARK_CV_PDF: &str = "John-Scarrott-CV-Dark.pdf";
 const CV_PDF: &str = "John-Scarrott-CV.pdf";
 
 /// Open the PDF CV in a new tab, where it can be read or saved.
-fn open_cv_pdf() {
+fn open_cv_pdf(path: &str) {
     if let Some(window) = web_sys::window() {
-        let _ = window.open_with_url_and_target(CV_PDF, "_blank");
+        let _ = window.open_with_url_and_target(path, "_blank");
     }
 }
 
@@ -1001,7 +1002,7 @@ where
                             toys.borrow_mut().sail.toggle_autopilot()
                         }
                         Some((_, ClickAction::PlainView)) => switch_to_plain(),
-                        Some((_, ClickAction::DownloadCv)) => open_cv_pdf(),
+                        Some((_, ClickAction::DownloadCv(path))) => open_cv_pdf(path),
                         Some((_, action)) => app.activate(action),
                         // A click on the text of a reading view (focus / About /
                         // Skills) steps back one level.
@@ -1489,6 +1490,12 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
         .highlight_symbol("▶");
     f.render_stateful_widget(menu, menu_area, &mut state);
 
+    let labels = if main_layout[2].width >= 52 {
+        ["CV (PDF)", "Nord Dark (PDF)", "☰ Plain view"]
+    } else {
+        ["CV", "Dark PDF", "Plain"]
+    };
+
     footer(
         f,
         main_layout[2].inner(Margin {
@@ -1497,8 +1504,9 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
         }),
         "↑↓/Click Select • Enter Open • 1-5 Jump • Q Home",
         &[
-            ("⤓ CV (PDF)", ClickAction::DownloadCv),
-            ("☰ Plain view", ClickAction::PlainView),
+            (labels[0], ClickAction::DownloadCv(CV_PDF)),
+            (labels[1], ClickAction::DownloadCv(DARK_CV_PDF)),
+            (labels[2], ClickAction::PlainView),
         ],
         regions,
     );
@@ -1952,6 +1960,13 @@ mod tests {
                 .draw(|f| render_welcome(f, &app, &regions, &mut toys))
                 .unwrap();
             let regions = regions.borrow();
+            for path in [CV_PDF, DARK_CV_PDF] {
+                assert!(regions.iter().any(|(rect, action)| {
+                    rect.right() <= width
+                        && matches!(action, ClickAction::DownloadCv(url) if *url == path)
+                }));
+            }
+            assert!(regions.iter().any(|(_, action)| matches!(action, ClickAction::PlainView)));
             let chart = regions
                 .iter()
                 .find(|(_, a)| matches!(a, ClickAction::OpenDemo));
