@@ -88,6 +88,7 @@
   item("Technical leadership", "Set technical direction across engineering teams and own the roadmap for the on-train intrusion detection agent. Coordinate changes across embedded software, backend services and the web application."),
   item("Rust migration", "Led the migration of the agent from Python to Rust, replacing components incrementally to keep the system in service."),
   item("Platform architecture", "Standardised and automated releases across cloud, on-site and air-gapped installations. Planned offline updates for trains on isolated networks."),
+  item("AI-assisted development", "Led work to adapt coding agents to team standards. Shared a test-first workflow and automated formatting and commit checks for Rust and Python."),
   item("Engineering tools", "Built a Rust and React platform linking requirements to test plans, evidence and sign-off. Developed rail traffic simulators and automated integration tests using MQTT."),
   item("Systems engineering", "Built packet inspection software in Rust for resource-constrained railway hardware and a firewall for an embedded gateway. Designed the agent to restart failed monitors while the others continue inspecting traffic."),
   item("Production reliability", "Coordinate releases and investigate incidents. Resolved memory failures in large alert-processing jobs by improving database indexing and batch processing."),
@@ -120,16 +121,16 @@
   item("", "Ported a six-degree-of-freedom sailboat model to Rust. Shared a no_std controller between the simulator and nRF52840 firmware, with USB hardware-in-the-loop testing using Embassy."),
 ))
 
+#project("Wyrcan", "https://github.com/jscarrott/wyrcan", "2026", list(
+  item("", "Built a Rust task board for Claude Code with written handovers, isolated workspaces for pull request reviews and human approval of draft comments."),
+))
+
 #project("Interactive Terminal Portfolio", "https://github.com/jscarrott/website", "2026", list(
   item("", "Built an interactive Rust and WebAssembly portfolio with Ratzilla and WebGL2. Generated terminal, HTML and Typst PDF versions from shared Markdown."),
 ))
 
 #project("Homebox Home Assistant Add-on", "https://github.com/jscarrott/homebox-addon", "2025 – Present", list(
   item("", "Maintained a Home Assistant add-on for Homebox. Automated upstream release tracking and resolved SQLite permissions and configuration issues during upgrades."),
-))
-
-#project("Hyperlocal", "https://github.com/jscarrott/experiments/tree/main/hyperlocal", "2026", list(
-  item("", "Built a map for sharing place recommendations within invitation-only groups using AT Protocol Spaces."),
 ))
 
 #section("Education & Training")
