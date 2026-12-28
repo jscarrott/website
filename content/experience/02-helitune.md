@@ -6,8 +6,14 @@ date: June 2015 – December 2019
 emoji: "⚙️"
 accent: green
 ---
-- **Next-generation protection and condition monitoring:** Development and systems engineering of a next-generation system for large-plant monitoring. Championed the use of Rust for several of the system modules, running a dockerised signal-processing and logging system on an embedded target — being deployed at the NASA Ames Research Center.
-- **Rotor Track and Balance systems:** Developed and maintained a best-in-class RTB system in both carry-on and permanent-fit configurations, written to DO-178 Level C and D.
-- **Modular C++ signal-processing system:** Designed an all-new, module-based C++ signal-processing system that let existing and new products move onto a single platform. Being easily testable and replaceable, it shortened development time, made the system more robust, and fit well with agile working.
-- **C#/WPF applications:** Developed and maintained several large (100,000+ line) C#/WPF projects across the whole software lifecycle, and built a configuration-driven automated test application that saved hundreds of hours and caught production faults before release.
-- **Version control and CI:** Led the company's move from TFS to Git — teaching teams distributed version control and introducing code review — and built the CI workflow around it with packer/vagrant, vSphere and TeamCity.
+- **Helicopter vibration** I worked on portable and permanently installed systems that help engineers track and balance helicopter rotors. We developed the software to DO-178 Levels C and D.
+- **Monitoring machinery** I helped design a system for monitoring large industrial equipment. I introduced Rust for embedded signal processing and logging on a project for NASA Ames Research Center.
+- **Sharing signal processing code** I designed a modular C++ platform so several products could use the same processing code. We could test and replace each module independently.
+- **Catching faults before release** I built an automated test application that saved hundreds of hours of manual work. I also maintained C# and WPF applications of more than 100,000 lines.
+- **Changing how we shipped software** I led the move from TFS to Git, taught colleagues how to review changes and built our continuous integration workflow with TeamCity.
+
+## CV
+- Developed portable and permanently installed helicopter rotor tracking and balancing systems to DO-178 Levels C and D.
+- Introduced Rust for embedded signal processing and logging on a condition monitoring system for NASA Ames Research Center.
+- Designed a modular C++ signal processing platform shared across products. Built automated test software that saved hundreds of hours and caught faults before release.
+- Maintained C# and WPF applications exceeding 100,000 lines. Led the migration from TFS to Git and introduced code review and TeamCity CI.

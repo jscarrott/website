@@ -6,5 +6,4 @@ date: 2026 – Present
 emoji: "🔌"
 accent: teal
 ---
-- CLI plugin manager, written in Rust, for jjui — a TUI for the Jujutsu (jj) version-control system.
-- Manages Lua plugins by reading and modifying the jjui config file; installable via cargo.
+- I wrote a Rust command-line tool to install and manage Lua plugins for jjui, a terminal interface for Jujutsu. It updates the configuration file for me.

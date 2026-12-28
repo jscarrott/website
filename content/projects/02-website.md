@@ -6,5 +6,8 @@ date: 2026
 emoji: "💻"
 accent: teal
 ---
-- Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo.
-- Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst.
+- **Why a terminal?** I wanted visitors to be able to steer a boat while reading about the software behind it. I built this site in Rust with Ratzilla and WebAssembly.
+- I keep the content in Markdown. A Rust program turns it into the interactive site, a plain HTML version and a PDF I can send with a job application.
+
+## CV
+- Built an interactive Rust and WebAssembly portfolio with Ratzilla and WebGL2. Generated terminal, HTML and Typst PDF versions from shared Markdown.

@@ -32,7 +32,7 @@
 
 #let item(lead, rest) = {
   // Bold lead in the body colour, the rest a shade lighter.
-  if lead == "" { text(fill: muted, rest) } else { strong(lead) + " " + text(fill: muted, rest) }
+  if lead == "" { text(fill: muted, rest) } else { strong(lead) + " — " + text(fill: muted, rest) }
 }
 
 // Title and organisation on the left, location and dates on the right, all
@@ -56,7 +56,7 @@
   #text(size: 26pt)[John #text(fill: accent, weight: "bold")[Scarrott]]
   #linebreak()
   #v(1pt)
-  #text(size: 11pt, fill: muted, "Platform Lead · Rust & Embedded Systems Engineer")
+  #text(size: 11pt, fill: muted, "Platform Lead · Rust & Systems Engineer")
   #v(2pt)
   #text(size: 9pt)[#show link: set text(fill: accent)
     #((link("mailto:john@scarrotts.uk", "john@scarrotts.uk"), "+44 7733 298950", link("https://www.jscarrott.com", "www.jscarrott.com"), link("https://github.com/jscarrott", "github.com/jscarrott"), "Barnstaple, Devon, UK",)).join("  |  ")]
@@ -64,25 +64,23 @@
 #v(4pt)
 
 #section("Profile")
-#"I build software from microcontrollers to cloud platforms, with over a decade in safety-critical avionics, network security and infrastructure. At RazorSecure I set technical direction across our on-train, frontend and backend platforms and led the migration of our on-train intrusion-detection agent, now on 1,000+ trains, from Python to Rust."
+#"Platform lead and Rust engineer with over a decade in safety-critical avionics, embedded systems and railway security. Led the move to Rust for an intrusion detection agent now running on more than 1,000 trains."
 
 #section("Experience")
 #entry("Senior Rust Software Engineer & Platform Lead", "RazorSecure", "Remote", "December 2019 – Present", list(
-  item("Platform technical lead:", "Set the technical direction for the product and a small engineering team, and own the cross-platform roadmap across the on-train agent, frontend and backend platforms, so an architectural decision on one doesn't break another. Recent designs include push-based configuration management, offline (air-gapped) agent deployment and an RBAC migration."),
-  item("Rust rewrite of the on-train detection agent:", "Led the agent's migration from Python to Rust, now complete and running on 1,000+ trains, as an incremental strangler-fig rewrite that shipped one stage per sprint with no big-bang cutover. Built a supervised Tokio runtime in which a faulty monitor restarts rather than taking the agent down, reached parity across the full monitor suite, replaced C-FFI dependencies with pure Rust, and productionised rail-network protocol monitoring end to end."),
-  item("High-performance detection core:", "Designed and built a zero-copy Rust deep packet inspection library with eBPF (XDP) acceleration, sustaining sub-microsecond latency at over 1 million packets per second, plus an L2–L7 firewall for an embedded rail security gateway."),
-  item("Cloud portability, on-prem and release engineering:", "Made the whole platform deployable on Azure, on-prem and in air-gapped Kubernetes clusters alongside the cloud offering. Consolidated Helm deployments for around 18 microservices into a single platform chart, moved CI onto GitHub Actions, built release automation, and stood up a GitOps-managed on-prem test rack (Talos Linux, Flux)."),
-  item("Data-store performance and observability:", "Led PostgreSQL alert-store tuning (functional indexes, partition pruning, bulk inserts) that eliminated out-of-memory failures in large batch jobs, alongside MySQL, Elasticsearch and RabbitMQ upgrades. Built an authenticated Grafana proxy and instrumented the platform with Datadog APM tracing."),
-  item("Test-evidence platform:", "Built the Rust and React platform used for all manual testing at RazorSecure. Teams trace requirements through versioned test plans, capture evidence, manage automated test suites and sign off results via SSO. Configurable report templates turn each run into a PDF record."),
-  item("Engineering and test tooling:", "Built a native Rust (GPUI) desktop configurator for agent and monitor configuration, ratatui traffic generators that produce realistic train-network and GPS data along real rail routes, and a multi-tier BDD harness that runs end to end through a real MQTT broker in CI."),
+  item("Platform leadership", "Lead architecture across the on-train agent, web application and backend services. Designed offline deployment and configuration management for isolated networks."),
+  item("Rust migration", "Led the incremental rewrite of the intrusion detection agent from Python to Rust, now running on over 1,000 trains. Built a Tokio supervisor that restarts individual monitors after a failure."),
+  item("Network performance", "Built a zero-copy Rust packet inspection library using eBPF and XDP. Sustained over one million packets per second with sub-microsecond latency. Developed an L2–L7 firewall for an embedded rail gateway."),
+  item("Deployment", "Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions."),
+  item("Data processing", "Eliminated out-of-memory failures in PostgreSQL alert batches through functional indexes, partition pruning and bulk inserts."),
+  item("Test infrastructure", "Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated tests using a real MQTT broker."),
 ))
 
 #entry("Software Engineer", "Helitune/Beran Instruments", "Torrington, North Devon", "June 2015 – December 2019", list(
-  item("Next-generation protection and condition monitoring:", "Development and systems engineering of a next-generation system for large-plant monitoring. Championed the use of Rust for several of the system modules, running a dockerised signal-processing and logging system on an embedded target — being deployed at the NASA Ames Research Center."),
-  item("Rotor Track and Balance systems:", "Developed and maintained a best-in-class RTB system in both carry-on and permanent-fit configurations, written to DO-178 Level C and D."),
-  item("Modular C++ signal-processing system:", "Designed an all-new, module-based C++ signal-processing system that let existing and new products move onto a single platform. Being easily testable and replaceable, it shortened development time, made the system more robust, and fit well with agile working."),
-  item("C#/WPF applications:", "Developed and maintained several large (100,000+ line) C#/WPF projects across the whole software lifecycle, and built a configuration-driven automated test application that saved hundreds of hours and caught production faults before release."),
-  item("Version control and CI:", "Led the company's move from TFS to Git — teaching teams distributed version control and introducing code review — and built the CI workflow around it with packer/vagrant, vSphere and TeamCity."),
+  item("", "Developed portable and permanently installed helicopter rotor tracking and balancing systems to DO-178 Levels C and D."),
+  item("", "Introduced Rust for embedded signal processing and logging on a condition monitoring system for NASA Ames Research Center."),
+  item("", "Designed a modular C++ signal processing platform shared across products. Built automated test software that saved hundreds of hours and caught faults before release."),
+  item("", "Maintained C# and WPF applications exceeding 100,000 lines. Led the migration from TFS to Git and introduced code review and TeamCity CI."),
 ))
 
 #section("Skills")
@@ -104,36 +102,31 @@
 
 #section("Selected Projects")
 #entry("Author", "STDA Sailboat Simulator", "GitHub", "2023 – Present", list(
-  item("", "Ported a six-degree-of-freedom sailboat model to Rust and added route following, nautical charts and tools to calibrate the model against sailing data."),
-  item("", "Extracted heading control and sail trim into one no_std Rust crate shared by the simulator (f64) and nRF52840 firmware (f32)."),
-  item("", "Built a hardware-in-the-loop test rig. The simulator sends sensor readings over USB to the board, where Embassy firmware returns rudder and sail commands."),
+  item("", "Ported a six-degree-of-freedom sailboat model to Rust. Shared a no_std controller between the simulator and nRF52840 firmware, with USB hardware-in-the-loop testing using Embassy."),
 ))
 
 #entry("Author", "Interactive Terminal Portfolio", "GitHub", "2026", list(
-  item("", "Built this terminal CV in Rust and WebAssembly with Ratzilla, WebGL2 rendering, an animated sea and a playable sailing demo."),
-  item("", "Wrote a Rust generator that turns one set of Markdown files into terminal content, an accessible HTML CV and a typeset PDF via Typst."),
+  item("", "Built an interactive Rust and WebAssembly portfolio with Ratzilla and WebGL2. Generated terminal, HTML and Typst PDF versions from shared Markdown."),
 ))
 
 #entry("Author", "Homebox Home Assistant Add-on", "GitHub", "2025 – Present", list(
-  item("", "Home Assistant add-on that packages Homebox (a self-hosted home inventory tool) for one-click installation through the Home Assistant Supervisor."),
-  item("", "My most-starred public project, used by the wider Home Assistant community."),
-  item("", "Automated upstream release tracking and update pull requests. Fixed startup failures caused by AppArmor restrictions on SQLite and changes to Homebox configuration requirements."),
+  item("", "Maintained a Home Assistant add-on for Homebox. Automated upstream release tracking and resolved SQLite permissions and configuration issues during upgrades."),
 ))
 
 #entry("Author", "Hyperlocal", "GitHub", "2026", list(
-  item("", "Built a map for sharing place notes and ratings with invited friends and family. Used AT Protocol Spaces to keep recommendations within each group."),
+  item("", "Built a map for sharing place recommendations within invitation-only groups using AT Protocol Spaces."),
 ))
 
 #section("Education & Training")
-#entry("BSc. in Computing and Psychology", "The Open University", "England", "2011 – 2015", list(
-  item("", "Software development and the psychology behind user interface design"),
+#entry("BSc in Computing and Psychology", "The Open University", "England", "2011 – 2015", list(
+  item("", "Software development and the psychology behind user interface design."),
 ))
 
 #entry("C for Real-Time Developers", "Feabhas", "Royal Wootton Bassett", "2016", list(
-  item("", "Intensive five day course on writing low-level C with and without a real time operating system."),
+  item("", "Five-day course on writing low-level C with and without a real-time operating system."),
 ))
 
 #entry("Advanced C++ Development", "Feabhas", "Royal Wootton Bassett", "2016", list(
-  item("", "Five-day course on C++ for micro-controllers: its pitfalls and advanced features."),
+  item("", "Five-day course on C++ for microcontrollers, covering advanced features and common pitfalls."),
 ))
 

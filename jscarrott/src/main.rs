@@ -1371,13 +1371,15 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
     ];
     let role_style = Style::default().fg(Color::Rgb(235, 203, 139));
     if usize::from(area.width.saturating_sub(4)) < PROFILE.position.chars().count() {
-        for part in PROFILE.position.split(" • ") {
+        for part in PROFILE.position.split(" · ") {
             header_lines.push(Line::from(part).style(role_style));
         }
     } else {
         header_lines.push(Line::from(PROFILE.position).style(role_style));
     }
-    header_lines.push(Line::from(""));
+    for line in wrap_text(PROFILE.tagline, area.width.saturating_sub(4).max(1)) {
+        header_lines.push(Line::from(line).style(Style::default().fg(NORD4)));
+    }
     // Full https:// URLs so the WebGL2 backend makes them clickable.
     let homepage = link(format!("https://{}", PROFILE.homepage));
     let github = link(format!("https://{}", PROFILE.github));
