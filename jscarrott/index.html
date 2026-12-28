@@ -106,25 +106,25 @@ dl.skills dd { margin: 0; }
           <h3>🚀 Senior Rust Software Engineer &amp; Platform Lead<span class="org"> — RazorSecure</span></h3>
           <p class="meta">December 2019 – Present · Remote</p>
           <ul>
-            <li><strong>Railway security</strong> I lead the architecture and development of our on-train software and the services behind it. I designed ways to update the software on trains that have no internet connection.</li>
-            <li><strong>Moving a live system to Rust</strong> I led the migration of our intrusion detection agent from Python to Rust. We replaced one component each sprint while the rest of the system kept running. The Rust agent now runs on more than 1,000 trains.</li>
-            <li><strong>Keeping the agent running</strong> I built a supervisor in Tokio so a failing monitor can restart independently. I also replaced C dependencies with Rust implementations.</li>
-            <li><strong>Inspecting network traffic</strong> I built a zero-copy packet inspection library in Rust. With eBPF and XDP acceleration, it sustained over a million packets per second with sub-microsecond latency. I also built a firewall for an embedded rail security gateway.</li>
-            <li><strong>Deploying at the customer’s site</strong> I brought around 18 services into a single Helm chart. We can deploy the platform on Azure or in a customer’s own Kubernetes cluster, even without internet access.</li>
-            <li><strong>Processing large batches of alerts</strong> Our PostgreSQL jobs were running out of memory. I led changes to indexing, partition pruning and bulk inserts that stopped those failures.</li>
-            <li><strong>Testing a train without a train</strong> I built tools that simulate journeys along real rail routes, generating GPS readings and network traffic. Our automated tests also exercise a real MQTT broker in CI.</li>
-            <li><strong>Following a requirement through to sign-off</strong> I built the Rust and React application we use for all manual testing. Teams can trace a requirement to a test plan, record evidence, sign off results and export a PDF report.</li>
+            <li><strong>Platform architecture and leadership</strong> I lead the technical roadmap for a small engineering team at RazorSecure. My remit spans the on-train detection agent, backend services and web application. Recent design decisions include how to distribute configuration changes and deploy updates on networks isolated from the internet.</li>
+            <li><strong>Incremental migration from Python to Rust</strong> I led the rewrite of our intrusion detection agent, replacing one component per sprint while keeping the rest of the system operational. The Rust agent now runs on more than 1,000 trains.</li>
+            <li><strong>Fault-tolerant agent architecture</strong> A failed monitor can interrupt detection across a train. I designed a supervised Tokio runtime that restarts individual monitors while the others continue processing traffic. We also replaced dependencies on C libraries with native Rust implementations.</li>
+            <li><strong>High-performance packet inspection</strong> My zero-copy Rust library sustained more than one million packets per second with sub-microsecond latency using eBPF and XDP. I also developed an L2–L7 firewall for an embedded railway security gateway.</li>
+            <li><strong>Cloud and on-site deployment</strong> Consolidating around 18 services into a single Helm chart gave us a common deployment process for Azure and customer-managed Kubernetes clusters, including air-gapped installations. I also moved continuous integration to GitHub Actions and automated releases.</li>
+            <li><strong>Database performance</strong> Large alert batches were exhausting memory. I led the PostgreSQL changes that eliminated these failures, using functional indexes, partition pruning and bulk inserts.</li>
+            <li><strong>Railway simulation and automated testing</strong> To test the agent under realistic operating conditions, I built tools that generate network traffic and GPS readings along real rail routes. Our continuous integration tests exercise the messaging path through a live MQTT broker.</li>
+            <li><strong>Requirements traceability and test evidence</strong> I built the Rust and React platform that RazorSecure uses for all manual testing. Teams can trace requirements to versioned test plans, capture evidence, sign off results and generate PDF reports.</li>
           </ul>
         </article>
         <article class="entry" id="experience/helitune">
           <h3>⚙️ Software Engineer<span class="org"> — Helitune/Beran Instruments</span></h3>
           <p class="meta">June 2015 – December 2019 · Torrington, North Devon</p>
           <ul>
-            <li><strong>Helicopter vibration</strong> I worked on portable and permanently installed systems that help engineers track and balance helicopter rotors. We developed the software to DO-178 Levels C and D.</li>
-            <li><strong>Monitoring machinery</strong> I helped design a system for monitoring large industrial equipment. I introduced Rust for embedded signal processing and logging on a project for NASA Ames Research Center.</li>
-            <li><strong>Sharing signal processing code</strong> I designed a modular C++ platform so several products could use the same processing code. We could test and replace each module independently.</li>
-            <li><strong>Catching faults before release</strong> I built an automated test application that saved hundreds of hours of manual work. I also maintained C# and WPF applications of more than 100,000 lines.</li>
-            <li><strong>Changing how we shipped software</strong> I led the move from TFS to Git, taught colleagues how to review changes and built our continuous integration workflow with TeamCity.</li>
+            <li><strong>Helicopter rotor tracking and balancing</strong> I developed software for portable and permanently installed systems that help engineers measure and correct rotor imbalance. The work followed DO-178 requirements at Levels C and D.</li>
+            <li><strong>Industrial condition monitoring</strong> As part of the team designing a monitoring system for NASA Ames Research Center, I introduced Rust for signal processing and logging on embedded hardware.</li>
+            <li><strong>Signal processing architecture</strong> I designed a modular C++ platform shared across several products. Engineers could test and replace individual processing modules without changing the rest of the system.</li>
+            <li><strong>Automated verification</strong> A configuration-driven test application I developed saved hundreds of hours of manual testing and caught faults before release. I also maintained C# and WPF applications exceeding 100,000 lines.</li>
+            <li><strong>Engineering practices and continuous integration</strong> I led the migration from TFS to Git, trained colleagues in distributed version control and introduced code review. I built the continuous integration workflow around TeamCity, Packer and Vagrant.</li>
           </ul>
         </article>
       </section>

@@ -6,19 +6,20 @@ date: December 2019 – Present
 emoji: "🚀"
 accent: yellow
 ---
-- **Railway security** I lead the architecture and development of our on-train software and the services behind it. I designed ways to update the software on trains that have no internet connection.
-- **Moving a live system to Rust** I led the migration of our intrusion detection agent from Python to Rust. We replaced one component each sprint while the rest of the system kept running. The Rust agent now runs on more than 1,000 trains.
-- **Keeping the agent running** I built a supervisor in Tokio so a failing monitor can restart independently. I also replaced C dependencies with Rust implementations.
-- **Inspecting network traffic** I built a zero-copy packet inspection library in Rust. With eBPF and XDP acceleration, it sustained over a million packets per second with sub-microsecond latency. I also built a firewall for an embedded rail security gateway.
-- **Deploying at the customer’s site** I brought around 18 services into a single Helm chart. We can deploy the platform on Azure or in a customer’s own Kubernetes cluster, even without internet access.
-- **Processing large batches of alerts** Our PostgreSQL jobs were running out of memory. I led changes to indexing, partition pruning and bulk inserts that stopped those failures.
-- **Testing a train without a train** I built tools that simulate journeys along real rail routes, generating GPS readings and network traffic. Our automated tests also exercise a real MQTT broker in CI.
-- **Following a requirement through to sign-off** I built the Rust and React application we use for all manual testing. Teams can trace a requirement to a test plan, record evidence, sign off results and export a PDF report.
+- **Platform architecture and leadership** I lead the technical roadmap for a small engineering team at RazorSecure. My remit spans the on-train detection agent, backend services and web application. Recent design decisions include how to distribute configuration changes and deploy updates on networks isolated from the internet.
+- **Incremental migration from Python to Rust** I led the rewrite of our intrusion detection agent, replacing one component per sprint while keeping the rest of the system operational. The Rust agent now runs on more than 1,000 trains.
+- **Fault-tolerant agent architecture** A failed monitor can interrupt detection across a train. I designed a supervised Tokio runtime that restarts individual monitors while the others continue processing traffic. We also replaced dependencies on C libraries with native Rust implementations.
+- **High-performance packet inspection** My zero-copy Rust library sustained more than one million packets per second with sub-microsecond latency using eBPF and XDP. I also developed an L2–L7 firewall for an embedded railway security gateway.
+- **Cloud and on-site deployment** Consolidating around 18 services into a single Helm chart gave us a common deployment process for Azure and customer-managed Kubernetes clusters, including air-gapped installations. I also moved continuous integration to GitHub Actions and automated releases.
+- **Database performance** Large alert batches were exhausting memory. I led the PostgreSQL changes that eliminated these failures, using functional indexes, partition pruning and bulk inserts.
+- **Railway simulation and automated testing** To test the agent under realistic operating conditions, I built tools that generate network traffic and GPS readings along real rail routes. Our continuous integration tests exercise the messaging path through a live MQTT broker.
+- **Requirements traceability and test evidence** I built the Rust and React platform that RazorSecure uses for all manual testing. Teams can trace requirements to versioned test plans, capture evidence, sign off results and generate PDF reports.
 
 ## CV
-- **Platform leadership** Lead architecture across the on-train agent, web application and backend services. Designed offline deployment and configuration management for isolated networks.
-- **Rust migration** Led the incremental rewrite of the intrusion detection agent from Python to Rust, now running on over 1,000 trains. Built a Tokio supervisor that restarts individual monitors after a failure.
-- **Network performance** Built a zero-copy Rust packet inspection library using eBPF and XDP. Sustained over one million packets per second with sub-microsecond latency. Developed an L2–L7 firewall for an embedded rail gateway.
-- **Deployment** Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions.
-- **Data processing** Eliminated out-of-memory failures in PostgreSQL alert batches through functional indexes, partition pruning and bulk inserts.
-- **Test infrastructure** Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated tests using a real MQTT broker.
+- **Technical leadership** Own the roadmap for a small engineering team across the on-train agent, backend services and web application. Designed configuration distribution and offline updates for isolated rail networks.
+- **Rust migration** Led the incremental rewrite of the intrusion detection agent from Python to Rust. Replaced one component per sprint while keeping the system operational. The Rust agent now runs on more than 1,000 trains.
+- **Fault isolation** Designed a supervised Tokio runtime that restarts failed monitors independently so other monitors continue processing traffic.
+- **Packet inspection** Built a zero-copy Rust library that sustained over one million packets per second with sub-microsecond latency using eBPF and XDP. Developed an L2–L7 firewall for an embedded rail gateway.
+- **Release engineering** Consolidated around 18 services into one Helm chart for Azure, on-premises and air-gapped Kubernetes deployments. Automated releases with GitHub Actions.
+- **Database performance** Eliminated memory failures in PostgreSQL batch jobs through functional indexes, partition pruning and bulk inserts.
+- **Test infrastructure** Built the Rust and React platform used for all manual testing, from requirements tracking to evidence capture and sign-off. Developed rail traffic generators and automated integration tests using MQTT.
