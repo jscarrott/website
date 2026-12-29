@@ -34,8 +34,8 @@ use ratzilla::{
 };
 use unicode_width::UnicodeWidthStr;
 
-/// Terminal font (loaded by index.html from the Fira Code CDN stylesheet).
-const FONT_FAMILY: &str = "Fira Code";
+/// The bundled font declared in the generated page's @font-face rules.
+const FONT_FAMILY: &str = "JetBrains Mono";
 /// Element the terminal canvas is mounted in; index.html sizes it to the viewport.
 const ROOT_ID: &str = "terminal-root";
 
@@ -459,7 +459,7 @@ fn main() {
     }
 
     // The WebGL2 backend rasterises glyphs from the page font on demand, so wait
-    // for Fira Code first — otherwise the cell size is measured (and glyphs are
+    // for both weights first — otherwise the cell size is measured (and glyphs are
     // cached) using the browser's fallback monospace font.
     wasm_bindgen_futures::spawn_local(async {
         load_fonts().await;
@@ -474,7 +474,7 @@ async fn load_fonts() {
         return;
     };
     // The atlas caches each character separately. If bold arrives after the
-    // first frame, a single heading can mix fallback and Fira Code glyphs.
+    // first frame, a single heading can mix fallback and JetBrains Mono glyphs.
     // Start both requests together and allow either weight to fail offline.
     let fonts = document.fonts();
     let face = format!("{}px \"{FONT_FAMILY}\"", font_size());
@@ -515,10 +515,31 @@ fn start() -> io::Result<()> {
             if let Some(canvas) = terminal_canvas() {
                 canvas.remove();
             }
-            let backend =
+            let mut backend =
                 CanvasBackend::new_with_options(CanvasBackendOptions::new().grid_id(ROOT_ID))?;
+            backend.set_background_color(NORD0);
+            configure_canvas_font();
             run(Terminal::new(WideGlyphFix::new(backend))?, true)
         }
+    }
+}
+
+/// Ratzilla's 2D fallback draws into 10×19 CSS pixel cells with a 16px font.
+/// Match the display density without changing the grid or input coordinates.
+fn configure_canvas_font() {
+    if let Some(canvas) = terminal_canvas()
+        && let Ok(Some(context)) = canvas.get_context("2d")
+        && let Ok(context) = context.dyn_into::<web_sys::CanvasRenderingContext2d>()
+    {
+        let scale = web_sys::window().map_or(1.0, |w| w.device_pixel_ratio());
+        if scale > 1.0 {
+            canvas.set_width((f64::from(canvas.width()) * scale).round() as u32);
+            canvas.set_height((f64::from(canvas.height()) * scale).round() as u32);
+            // Resizing resets the context, including Ratzilla's text baseline.
+            let _ = context.scale(scale, scale);
+            context.set_text_baseline("top");
+        }
+        context.set_font(&format!("16px \"{FONT_FAMILY}\", monospace"));
     }
 }
 
@@ -643,7 +664,7 @@ fn focus_terminal() {
     }
 }
 
-fn terminal_canvas() -> Option<web_sys::HtmlElement> {
+fn terminal_canvas() -> Option<web_sys::HtmlCanvasElement> {
     web_sys::window()
         .and_then(|w| w.document())
         .and_then(|d| {
@@ -651,7 +672,7 @@ fn terminal_canvas() -> Option<web_sys::HtmlElement> {
                 .ok()
                 .flatten()
         })
-        .and_then(|el| el.dyn_into::<web_sys::HtmlElement>().ok())
+        .and_then(|el| el.dyn_into::<web_sys::HtmlCanvasElement>().ok())
 }
 
 /// Keys only reach ratzilla while the canvas has focus, and the browser can
@@ -1318,7 +1339,7 @@ fn title_bar(f: &mut Frame<'_>, area: Rect, title: &str) {
 const NAV_BUTTONS: [(&str, ClickAction); 3] = [
     ("‹ Back", ClickAction::Back),
     ("⌂ Home", ClickAction::Home),
-    ("☰ Plain view", ClickAction::PlainView),
+    ("≡ Plain view", ClickAction::PlainView),
 ];
 
 /// Footer: a row of buttons (touch screens have no keys), with the keyboard
@@ -1507,7 +1528,7 @@ fn render_welcome(f: &mut Frame<'_>, app: &App, regions: &Regions, toys: &mut to
     f.render_stateful_widget(menu, menu_area, &mut state);
 
     let labels = if main_layout[2].width >= 52 {
-        ["CV (PDF)", "Nord Dark (PDF)", "☰ Plain view"]
+        ["CV (PDF)", "Nord Dark (PDF)", "≡ Plain view"]
     } else {
         ["CV", "Dark PDF", "Plain"]
     };
