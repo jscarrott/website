@@ -626,6 +626,17 @@ fn emit_cv_html(
 }
 
 const PAGE_CSS: &str = r####"
+/* JetBrains/JetBrainsMono 19371302, fonts/webfonts. See fonts/OFL.txt. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  font-weight: 700;
+}
 :root {
   --nord0:#2e3440; --nord3:#4c566a; --nord4:#d8dee9; --nord6:#eceff4;
   --frost:#88c0d0; --teal:#8fbcbb; --yellow:#ebcb8b;
@@ -724,7 +735,7 @@ fn emit_index_html(
         esc(&name),
         esc(&position)
     ));
-    o.push_str("  <link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/fira_code.min.css\" />\n");
+    o.push_str("  <link data-trunk rel=\"copy-dir\" href=\"fonts\" />\n");
     o.push_str("  <style>");
     o.push_str(PAGE_CSS);
     o.push_str("  </style>\n");

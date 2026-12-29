@@ -17,6 +17,7 @@ unicode-width = "0.2"
 # canvas, awaiting the web font before the WebGL2 glyph atlas is built, wheel
 # scrolling, history-backed deep links, and animation timing).
 web-sys = { version = "0.3", features = ["Window", "Document", "Element", "HtmlElement", "FontFaceSet", "console",
+    "HtmlCanvasElement", "CanvasRenderingContext2d",
     "EventTarget", "Event", "UiEvent", "MouseEvent", "WheelEvent", "History", "Location", "Performance", "MediaQueryList",
     "KeyboardEvent", "KeyboardEventInit", "TouchEvent", "TouchList", "Touch", "Storage",
 ] }
